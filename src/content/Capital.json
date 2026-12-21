@@ -1,10 +1,10 @@
 {
   "content": {
-    "subtitle": "Acquisitions. Syndications. The principal's side of the table.",
-    "thesis": "The deal-making arm. We find, underwrite, structure, and syndicate real estate investments on behalf of the firm and its limited partners.",
+    "subtitle": "We find and finance properties alongside family offices and individual investors.",
+    "thesis": "A separate investment for each property.",
     "narrative": [
-      "Thane & Reeve Capital is where transactions originate. We source through relationships, not brokers' inboxes. We underwrite as though we were the buyer of last resort. And we raise on a deal-by-deal basis from a closed list of aligned investors — family offices, high-net-worth principals, and institutional capital that values transparency over scale.",
-      "Every transaction closes on its own documents. No blind pool. No cross-collateralization. No surprise capital calls. The GP invests meaningful personal capital in every deal — because if we wouldn't put our money alongside yours, we shouldn't be asking you to put yours in."
+      "We start with the building. What will it cost to buy, what needs attention and what can the property earn after repairs? We work through those questions with the people who will manage it.",
+      "We raise equity from family offices, individuals and institutional partners for one property at a time. Patrick and Timothy invest in each deal. Each property has its own financing and documents."
     ],
     "focusLabel": "Deal types",
     "focusItems": [
@@ -32,5 +32,19 @@
         "tag": "Asset & property operations"
       }
     ]
-  }
+  },
+  "faqs": [
+    {
+      "question": "Does Thane & Reeve raise a fund or invest property by property?",
+      "answer": "We raise equity for one property at a time. Each investment has its own financing, documents and operating plan. Patrick Barrett and Timothy Johnson invest alongside the other partners."
+    },
+    {
+      "question": "Who evaluates a building before an acquisition?",
+      "answer": "Patrick Barrett leads the acquisition review. Timothy Johnson brings the operating team’s perspective on leases, maintenance and capital improvements. Together they compare the building’s current income with the cost and timing of repairs."
+    },
+    {
+      "question": "What reporting do investment partners receive?",
+      "answer": "Timothy Johnson oversees quarterly investor reporting. The management team prepares monthly financial statements and rent rolls for the properties it manages."
+    }
+  ]
 }

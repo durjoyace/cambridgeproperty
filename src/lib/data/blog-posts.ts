@@ -3,6 +3,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  modified?: string;
+  imageAlt?: string;
   excerpt: string;
   body: string;
   author: string;

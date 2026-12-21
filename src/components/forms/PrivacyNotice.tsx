@@ -5,7 +5,7 @@ export default function PrivacyNotice() {
     <div className="flex gap-4 items-start bg-paper-warm border-l-2 border-brass p-6">
       <Shield size={15} className="text-brass mt-0.5 shrink-0" />
       <div>
-        <p className="font-sans text-[11px] tracking-[0.18em] uppercase font-medium text-ink mb-2">
+        <p className="font-sans text-[13px] tracking-[0.07em] uppercase font-medium text-ink mb-2">
           Confidentiality
         </p>
         <p className="font-sans text-sm text-ink/65 font-light leading-relaxed">

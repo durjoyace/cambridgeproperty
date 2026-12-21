@@ -28,7 +28,15 @@
   "faqs": [
     {
       "question": "Who reviews my submission?",
-      "answer": "Every submission is read by a principal — Patrick Barrett or Timothy Johnson. No analysts, no brokers, no investment committee lag."
+      "answer": "Patrick Barrett or Timothy Johnson reads each submission and responds within 48 business hours."
+    },
+    {
+      "question": "Can I submit a building without an asking price?",
+      "answer": "Yes. Choose the property type and unit count, enter the market and state, and select a deal structure. You can choose “Open to Discussion.” Include your name and email so a principal can follow up. The asking price is optional."
+    },
+    {
+      "question": "Where does Thane & Reeve consider acquisitions?",
+      "answer": "We review properties along the Boston–New York corridor, with a particular focus on Massachusetts and Rhode Island. We consider both residential and mixed-use buildings in markets such as Cambridge and Somerville."
     },
     {
       "question": "Is my information confidential?",

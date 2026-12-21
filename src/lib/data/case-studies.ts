@@ -10,7 +10,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   location: string;
-  units: number;
+  units?: number;
   assetType: string;
   strategy: string;
   status: "Active" | "Stabilized" | "In Development" | "Planning";
@@ -20,6 +20,8 @@ export interface CaseStudy {
   metrics: { label: string; value: string }[];
   performanceSnapshot?: PerformanceMetric[];
   image?: string;
+  imageAlt?: string;
+  sources?: { label: string; url: string }[];
   // Extended fields for property detail pages
   fullDescription?: string;
   timeline?: { date: string; event: string }[];

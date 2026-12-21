@@ -4,7 +4,6 @@ import SEOHead from "@/components/seo/SEOHead";
 import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { pressItems, publicRecord } from "@/lib/data/press";
-import { PageHeader } from "@/components/brand/PageHeader";
 
 export default function Press() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -25,27 +24,20 @@ export default function Press() {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-20 bg-paper" ref={sectionRef}>
+      <section className="pt-10 md:pt-16 pb-12 bg-paper" ref={sectionRef}>
         <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <PageHeader
-            label="Press &amp; Public Record"
-            descriptor="Verified, not implied"
-          />
 
           <div className="max-w-4xl">
             <p className="font-serif italic text-base md:text-lg text-brass mb-6">
               In the record
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
-              Others imply credibility.
+              Cambridge real estate.
               <br />
-              <em className="text-brass font-serif italic">We have the record.</em>
+              <em className="text-brass font-serif italic">Press and public records.</em>
             </h1>
             <p className="font-serif text-lg md:text-xl leading-[1.7] text-ink/85 max-w-2xl">
-              Public hearings, institutional media, zoning filings, and regulatory
-              outcomes — verifiable across twenty years of the principals' direct
-              operation in Cambridge and Greater Boston, now consolidated under
-              Thane &amp; Reeve.
+              News coverage, city hearings and project filings document the work of Patrick Barrett and Timothy Johnson in Greater Boston, including projects that predate Thane &amp; Reeve.
             </p>
           </div>
         </div>
@@ -71,7 +63,7 @@ export default function Press() {
                 className="group bg-paper border border-ink/10 p-8 hover:border-ink/25 transition-all duration-500 block"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-sans text-[9px] tracking-[0.22em] uppercase text-brass border border-brass/30 px-3 py-1.5">
+                  <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-brass border border-brass/30 px-3 py-1.5">
                     {item.category}
                   </span>
                   <div className="flex items-center gap-3">
@@ -155,7 +147,7 @@ export default function Press() {
                             href={src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-sans text-[10px] tracking-[0.18em] uppercase text-ink/70 hover:text-brass border border-ink/20 hover:border-brass px-3 py-1.5 transition-colors duration-300"
+                            className="inline-flex items-center gap-1.5 font-sans text-[13px] tracking-[0.07em] uppercase text-ink/70 hover:text-brass border border-ink/20 hover:border-brass px-3 py-1.5 transition-colors duration-300"
                           >
                             <ExternalLink size={9} />
                             {src.label}
@@ -198,7 +190,7 @@ export default function Press() {
                 href="https://www.centralsq.org/about"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-sans text-[10px] tracking-[0.2em] uppercase text-ink/70 hover:text-brass transition-colors"
+                className="inline-flex items-center gap-1.5 font-sans text-[13px] tracking-[0.07em] uppercase text-ink/70 hover:text-brass transition-colors"
               >
                 <ExternalLink size={10} /> centralsq.org
               </a>
@@ -219,7 +211,7 @@ export default function Press() {
                 href="https://pioneerlegal.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-sans text-[10px] tracking-[0.2em] uppercase text-ink/70 hover:text-brass transition-colors"
+                className="inline-flex items-center gap-1.5 font-sans text-[13px] tracking-[0.07em] uppercase text-ink/70 hover:text-brass transition-colors"
               >
                 <ExternalLink size={10} /> pioneerlegal.org
               </a>

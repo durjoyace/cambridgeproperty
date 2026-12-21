@@ -3,7 +3,7 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
-import { articleSchema, breadcrumbSchema } from "@/lib/seo/schemas";
+import { authorPath, articleSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import { getPostBySlug, blogPosts } from "@/lib/data/blog-posts";
 
 export default function InsightPost() {
@@ -14,6 +14,7 @@ export default function InsightPost() {
     return <Navigate to="/insights" replace />;
   }
 
+  const profile = authorPath(post.author);
   const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
@@ -24,6 +25,9 @@ export default function InsightPost() {
         canonical={`/insights/${post.slug}`}
         ogType="article"
         publishedTime={post.date}
+        modifiedTime={post.modified}
+        ogImage={post.image}
+        imageAlt={post.imageAlt}
         author={post.author}
         schema={[
           articleSchema({
@@ -31,6 +35,7 @@ export default function InsightPost() {
             description: post.excerpt,
             url: `/insights/${post.slug}`,
             datePublished: post.date,
+            dateModified: post.modified,
             author: post.author,
             ...(post.image && { image: post.image }),
           }),
@@ -49,29 +54,33 @@ export default function InsightPost() {
           {/* Back link */}
           <Link
             to="/insights"
-            className="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-ink/65 hover:text-brass transition-colors duration-300 mb-10 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+            className="inline-flex items-center gap-2 font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65 hover:text-brass transition-colors duration-300 mb-10 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
           >
             <ArrowLeft size={12} /> All insights
           </Link>
 
           {/* Article header */}
           <header className="mb-12">
-            <span className="font-sans text-[10px] tracking-[0.24em] uppercase text-brass border border-brass/30 px-3 py-1.5 inline-block mb-6">
+            <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-brass border border-brass/30 px-3 py-1.5 inline-block mb-6">
               {post.category}
             </span>
             <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink leading-[1.14] tracking-tight mb-6">
               {post.title}
             </h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink/65">
-              <span className="font-sans text-xs">{post.author}</span>
+              {profile ? <Link className="font-sans text-xs underline underline-offset-4" to={profile}>{post.author}</Link>
+                : <span className="font-sans text-xs">{post.author}</span>}
               <span className="text-ink/25" aria-hidden>·</span>
-              <time className="font-sans text-xs">
+              <time dateTime={post.date} className="font-sans text-xs">
                 {new Date(post.date).toLocaleDateString("en-US", { timeZone: "UTC",
                   year: "numeric",
                   month: "long",
                   day: "numeric",
                 })}
               </time>
+              {post.modified && <time dateTime={post.modified} className="font-sans text-xs">
+                Updated {new Date(post.modified).toLocaleDateString("en-US", {timeZone:"UTC", year:"numeric", month:"long", day:"numeric"})}
+              </time>}
               <span className="text-ink/25" aria-hidden>·</span>
               <span className="font-sans text-xs flex items-center gap-1.5">
                 <Clock size={11} /> {post.readTime}
@@ -99,7 +108,7 @@ export default function InsightPost() {
           </p>
           <Link
             to="/sell-your-property"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
           >
             Submit a property <ArrowRight size={13} />
           </Link>

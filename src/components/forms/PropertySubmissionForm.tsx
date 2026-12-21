@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Shield, ArrowRight, CheckCircle, AlertCircle } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { submitProperty } from "@/lib/api/submit";
@@ -55,6 +55,14 @@ interface Props {
 
 export default function PropertySubmissionForm({ variant = "inline" }: Props) {
   const [step, setStep] = useState(0);
+  const formPanel = useRef<HTMLDivElement>(null);
+  const previousStep = useRef(step);
+  useEffect(() => {
+    if (step === previousStep.current) return;
+    previousStep.current = step;
+    formPanel.current?.querySelector("h3")?.focus({ preventScroll: true });
+    formPanel.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step]);
   const [form, setForm] = useState<FormData>(empty);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
@@ -116,15 +124,16 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
   const inputCls = (err?: string) =>
     `bg-paper border-b ${
       err ? "border-destructive/60" : "border-ink/25 focus:border-brass"
-    } text-ink font-sans text-base px-0 py-3 focus:outline-none transition-colors duration-300 placeholder:text-ink/50 w-full`;
+    } text-ink font-sans text-base px-0 py-3 focus:outline-none transition-colors duration-300 placeholder:text-ink/70 w-full`;
 
   const labelCls =
-    "font-sans text-[10px] tracking-[0.24em] uppercase text-ink/65 block mb-2";
+    "font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65 block mb-2";
 
   const isFullPage = variant === "full";
 
   return (
     <div
+      ref={formPanel}
       className={`bg-paper border border-ink/10 ${isFullPage ? "max-w-2xl mx-auto" : ""}`}
     >
       {/* Step indicators — roman numerals on paper */}
@@ -135,20 +144,21 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
           return (
             <div
               key={i}
-              className={`flex-1 px-4 py-5 text-center border-r last:border-r-0 border-ink/10 transition-all duration-300 ${
+              aria-current={active ? "step" : undefined}
+              className={`flex-1 min-w-0 px-1 sm:px-4 py-4 text-center border-r last:border-r-0 border-ink/10 transition-all duration-300 ${
                 active ? "bg-paper border-b-2 border-b-brass" : past ? "bg-paper-warm/50" : "bg-paper-warm/20"
               }`}
             >
               <div
                 className={`font-serif italic text-base mb-1 transition-colors duration-300 ${
-                  past || active ? "text-brass" : "text-ink/30"
+                  past || active ? "text-brass" : "text-ink/70"
                 }`}
               >
                 {["i.", "ii.", "iii."][i]}
               </div>
               <div
-                className={`font-sans text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${
-                  past || active ? "text-ink/80" : "text-ink/40"
+                className={`font-sans text-[13px] tracking-normal transition-colors duration-300 ${
+                  past || active ? "text-ink/80" : "text-ink/70"
                 }`}
               >
                 {s.label}
@@ -158,7 +168,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
         })}
       </div>
 
-      <div className="p-8 md:p-10">
+      <div className="p-4 sm:p-8 md:p-10">
         {submitted ? (
           <div className="py-14 text-center">
             <CheckCircle size={28} className="text-brass mx-auto mb-6" />
@@ -188,7 +198,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                   unitCount: parseInt(form.unitCount, 10) || 0,
                 });
               }}
-              className="font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300"
+              className="font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-5 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300"
             >
               {mutation.isPending ? "Retrying…" : "Try again"}
             </button>
@@ -197,14 +207,14 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
           <form onSubmit={handleSubmit} noValidate>
             {step === 0 && (
               <div className="flex flex-col gap-6">
-                <h3 className="font-serif text-2xl text-ink mb-2 tracking-tight">Property information</h3>
+                <h3 tabIndex={-1} className="font-serif text-2xl text-ink mb-2 tracking-tight">Property information</h3>
                 <div>
                   <label htmlFor="assetType" className={labelCls}>Asset Type *</label>
                   <select
                     id="assetType"
                     value={form.assetType}
                     onChange={(e) => set("assetType", e.target.value)}
-                    className={inputCls(errors.assetType) + " appearance-none"}
+                    className={inputCls(errors.assetType)}
                     aria-required="true"
                     aria-describedby={errors.assetType ? "assetType-error" : undefined}
                   >
@@ -213,7 +223,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                   </select>
                   {errors.assetType && <p id="assetType-error" className="text-destructive text-xs mt-1.5" aria-live="polite">{errors.assetType}</p>}
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="unitCount" className={labelCls}>Unit Count *</label>
                     <input
@@ -240,7 +250,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                 </div>
                 <button
                   type="button" onClick={next}
-                  className="mt-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none self-start"
+                  className="mt-3 font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-5 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none self-start"
                 >
                   Continue <ArrowRight size={13} />
                 </button>
@@ -249,8 +259,8 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
 
             {step === 1 && (
               <div className="flex flex-col gap-6">
-                <h3 className="font-serif text-2xl text-ink mb-2 tracking-tight">Market details</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <h3 tabIndex={-1} className="font-serif text-2xl text-ink mb-2 tracking-tight">Market details</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="market" className={labelCls}>City / Market *</label>
                     <input
@@ -284,7 +294,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                     id="dealStructure"
                     value={form.dealStructure}
                     onChange={(e) => set("dealStructure", e.target.value)}
-                    className={inputCls(errors.dealStructure) + " appearance-none"}
+                    className={inputCls(errors.dealStructure)}
                     aria-required="true"
                     aria-describedby={errors.dealStructure ? "dealStructure-error" : undefined}
                   >
@@ -293,16 +303,16 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                   </select>
                   {errors.dealStructure && <p id="dealStructure-error" className="text-destructive text-xs mt-1.5" aria-live="polite">{errors.dealStructure}</p>}
                 </div>
-                <div className="flex gap-4 mt-3">
+                <div className="flex flex-col-reverse sm:flex-row gap-3 mt-3">
                   <button
                     type="button" onClick={() => setStep(0)}
-                    className="font-sans text-[11px] tracking-[0.24em] uppercase px-8 py-4 border border-ink/25 text-ink/70 hover:border-ink hover:text-ink transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+                    className="font-sans text-[13px] tracking-[0.07em] uppercase px-4 py-4 border border-ink/25 text-ink/70 hover:border-ink hover:text-ink transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
                   >
                     Back
                   </button>
                   <button
                     type="button" onClick={next}
-                    className="flex-1 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+                    className="flex-1 font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-5 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
                   >
                     Continue <ArrowRight size={13} />
                   </button>
@@ -312,7 +322,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
 
             {step === 2 && (
               <div className="flex flex-col gap-6">
-                <h3 className="font-serif text-2xl text-ink mb-2 tracking-tight">Contact</h3>
+                <h3 tabIndex={-1} className="font-serif text-2xl text-ink mb-2 tracking-tight">Contact</h3>
                 <div>
                   <label htmlFor="ownerName" className={labelCls}>Owner / Representative Name *</label>
                   <input
@@ -326,7 +336,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                   />
                   {errors.ownerName && <p id="ownerName-error" className="text-destructive text-xs mt-1.5" aria-live="polite">{errors.ownerName}</p>}
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="email" className={labelCls}>Email Address *</label>
                     <input
@@ -363,17 +373,17 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                   />
                 </div>
                 <PrivacyNotice />
-                <div className="flex gap-4 mt-3">
+                <div className="flex flex-col-reverse sm:flex-row gap-3 mt-3">
                   <button
                     type="button" onClick={() => setStep(1)}
-                    className="font-sans text-[11px] tracking-[0.24em] uppercase px-8 py-4 border border-ink/25 text-ink/70 hover:border-ink hover:text-ink transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+                    className="font-sans text-[13px] tracking-[0.07em] uppercase px-4 py-4 border border-ink/25 text-ink/70 hover:border-ink hover:text-ink transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
                   >
                     Back
                   </button>
                   <button
                     type="submit"
                     disabled={mutation.isPending}
-                    className="flex-1 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+                    className="flex-1 font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-5 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
                   >
                     <Shield size={13} />
                     {mutation.isPending ? "Submitting…" : "Submit confidentially"}

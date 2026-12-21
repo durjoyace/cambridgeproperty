@@ -25,4 +25,10 @@ This project uses the [Pages CMS configuration](https://pagescms.org/docs/config
 
 Run `npm run typecheck`, `npm run lint`, `npm test`, `npm audit --omit=dev --audit-level=high` and `npm run build` before release. The build validates the content, generates article and property pages and verifies the sitemap against rendered files. Use `npm run build` as the host build command. Run `node scripts/audit.mjs` for a fresh public HTML inventory.
 
-Layout, navigation, legal copy, form delivery and integrations, several introductory paragraphs, some repeated claims and public/llms.txt remain developer-managed. A contact display change does not redirect form submissions. API keys and client submissions do not belong in the CMS.
+Layout, navigation, legal copy, form delivery and integrations, several introductory paragraphs, and some repeated claims remain developer-managed. The production build generates /llms.txt from the published content. Keep principal anchors stable, match article author names to their About profiles and supply an update date when revising an article. Use the project source fields for public HTTPS citations. Leave the unit count empty when a design is still changing. A contact display change does not redirect form submissions. API keys and client submissions do not belong in the CMS.
+
+### Local guides and principal pages
+
+The profile identifier on each About entry sets the public URL at `/about/identifier`. Keep it stable. Select experience by entering existing project slugs. A profile shows the first source for each linked project, so place the most relevant public record first.
+
+The article author must match the principal’s full name for automatic byline and profile links. Use **Thane & Reeve** for firm-authored guides. Updates to Capital, Management, home, seller and case study questions also update the generated answer guide. Run `npm run build` before release to verify links, image dimensions, metadata and FAQ consistency.

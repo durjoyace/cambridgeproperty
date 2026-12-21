@@ -1,16 +1,17 @@
+import FAQSection from "@/components/FAQSection";
 import copy from "@/content/Capital.json";
 import SEOHead from "@/components/seo/SEOHead";
 import { PAGE_META } from "@/lib/seo/metadata";
-import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schemas";
+import { faqSchema, breadcrumbSchema, serviceSchema } from "@/lib/seo/schemas";
 import DivisionPage, { DivisionPageContent } from "@/components/layout/DivisionPage";
 import hotel907 from "@/assets/907-main.jpg?format=webp&as=url";
 
 const content: DivisionPageContent = { ...copy.content, division: "Capital", tone: "ink", sisters: copy.content.sisters as DivisionPageContent["sisters"], figure: {
     src: hotel907,
-    alt: "907 Main — The Lark Cambridge, Thane & Reeve Capital flagship transaction",
-    caption: "907 Main — The Lark Cambridge",
+    alt: "907 Main hotel in Central Square, Cambridge",
+    caption: "907 Main — Central Square",
     context:
-      "Central Square · 67 keys · $45M ground-up · $37.75M institutional debt · 2024",
+      "67 rooms · $45M project budget · $37.75M construction loan",
     plate: "Plate III.",
   } };
 
@@ -20,6 +21,7 @@ export default function Capital() {
       <SEOHead
         {...PAGE_META.capital}
         schema={[
+          faqSchema(copy.faqs),
           serviceSchema(
             "Thane & Reeve Capital",
             "Acquisitions, syndications, and structured equity for institutional-quality real estate in the Northeast.",
@@ -32,6 +34,7 @@ export default function Capital() {
         ]}
       />
       <DivisionPage content={content} />
+      <FAQSection faqs={copy.faqs} label="Capital" title="Questions from investment partners" />
     </>
   );
 }

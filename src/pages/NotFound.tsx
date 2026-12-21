@@ -41,7 +41,7 @@ const NotFound = () => {
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.22em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
           >
             Return home <ArrowRight size={13} />
           </Link>

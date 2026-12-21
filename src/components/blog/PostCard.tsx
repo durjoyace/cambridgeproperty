@@ -16,7 +16,7 @@ export default function PostCard({ post }: Props) {
         {post.image ? (
           <img
             src={post.image}
-            alt={post.title}
+            alt={post.imageAlt || post.title}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1.2s] ease-out"
             loading="lazy"
             width={600}

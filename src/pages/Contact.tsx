@@ -4,9 +4,9 @@ import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
 import ContactForm from "@/components/forms/ContactForm";
 import { PAGE_META } from "@/lib/seo/metadata";
-import { contactPointSchema, breadcrumbSchema } from "@/lib/seo/schemas";
+import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Wordmark } from "@/components/brand/Wordmark";
+
 
 const contactInfo = copy.contactInfo.map(item => ({ ...item, icon: { Mail, MapPin, Clock }[item.icon], href: item.icon === "Mail" ? "mailto:" + item.value : undefined }));
 
@@ -18,7 +18,6 @@ export default function Contact() {
       <SEOHead
         {...PAGE_META.contact}
         schema={[
-          contactPointSchema(),
           breadcrumbSchema([
             { name: "Home", url: "/" },
             { name: "Contact", url: "/contact" },
@@ -27,30 +26,17 @@ export default function Contact() {
       />
       <Breadcrumbs />
 
-      {/* Hero */}
-      <section className="pt-16 md:pt-20 pb-12 md:pb-16 bg-paper" ref={sectionRef}>
-        <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <div className="max-w-4xl">
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
-              Our line and our door are open.
-            </h1>
-            <p className="font-serif text-lg md:text-xl leading-[1.7] text-ink/85 max-w-2xl">
-              Whether you have a property to bring, a co-investment thesis to
-              discuss, or want to walk an asset — reach a principal directly. That
-              is not a closing pleasantry. We mean it literally.
-            </p>
-            <a className="inline-block mt-6 py-2 font-sans text-sm text-brass underline underline-offset-4" href="#inquiry">
-              Go to contact form ↓
-            </a>
-          </div>
-        </div>
+      <section className="frame inner-intro" ref={sectionRef}>
+        <h1 className="page-title">Contact the firm</h1>
+        <p>Reach our Boston team about a property, investment or management question.</p>
+        <a className="action" href="#inquiry">Go to contact form ↓</a>
       </section>
 
       {/* Contact details + form */}
       <section className="bg-paper-warm py-16 md:py-20">
         <div className="container mx-auto px-6 md:px-12">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12 lg:gap-16">
-            <div className="lg:col-span-2 space-y-10">
+            <div className="min-w-0 lg:col-span-2 space-y-10">
               <div>
                 <p className="font-sans text-[11px] tracking-[0.24em] uppercase text-brass mb-4">
                   Direct contact
@@ -72,7 +58,7 @@ export default function Contact() {
                         <div className="font-sans text-[11px] tracking-[0.2em] uppercase text-ink/65 mb-1">
                           {info.label}
                         </div>
-                        <div className="font-serif italic text-ink/85 break-words underline decoration-transparent underline-offset-4 group-hover:decoration-brass group-focus-visible:decoration-brass transition-colors">{info.value}</div>
+                        <div className="font-serif italic text-ink/85 [overflow-wrap:anywhere] underline decoration-transparent underline-offset-4 group-hover:decoration-brass group-focus-visible:decoration-brass transition-colors">{info.value}</div>
                       </div>
                     </div>
                   );
@@ -92,7 +78,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div id="inquiry" tabIndex={-1} className="scroll-mt-24 lg:col-span-3">
+            <div id="inquiry" tabIndex={-1} className="min-w-0 lg:col-span-3">
               <ContactForm />
             </div>
           </div>
@@ -102,7 +88,7 @@ export default function Contact() {
       {/* Geography band */}
       <section className="bg-ink py-20 md:py-24">
         <div className="container mx-auto px-6 md:px-12 max-w-5xl text-center">
-          <Wordmark size="sm" tone="paper" />
+
           <p className="mt-6 font-serif italic text-paper/75 text-lg md:text-xl max-w-2xl mx-auto leading-[1.6]">
             Based in Boston. Operating across the Boston–NYC corridor, with
             underwriting from Providence to the Hudson Valley.

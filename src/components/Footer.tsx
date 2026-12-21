@@ -14,7 +14,7 @@ const navLinks = [
   { label: "Press", href: "/press" },
   { label: "Insights", href: "/insights" },
   { label: "Partners", href: "/partners" },
-  { label: "Direct Acquisition", href: "/sell-your-property" },
+  { label: "Submit a property", href: "/sell-your-property" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -23,7 +23,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
   const isHashLink = href.startsWith("/#");
 
   const cls =
-    "font-sans text-[10px] tracking-[0.18em] uppercase text-paper/55 hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none";
+    "font-sans text-[13px] tracking-[0.07em] uppercase text-paper/75 hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none";
 
   if (isHashLink && pathname === "/") {
     return (
@@ -61,7 +61,7 @@ export default function Footer() {
               href={RESIDENT_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-[10px] tracking-[0.18em] uppercase text-paper/55 hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none"
+              className="inline-flex items-center gap-1.5 font-sans text-[13px] tracking-[0.07em] uppercase text-paper/75 hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none"
             >
               <LogIn size={11} />
               Resident Portal
@@ -80,17 +80,17 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <p className="font-sans text-xs text-paper/50 font-light tracking-wide">
+            <p className="font-sans text-xs text-paper/75 font-light tracking-wide">
               &copy; {year} Thane &amp; Reeve Holdings LLC. All rights reserved.
             </p>
             <div className="flex items-center gap-5">
               <Link
                 to="/privacy"
-                className="font-sans text-xs text-paper/50 font-light tracking-wide hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none"
+                className="font-sans text-xs text-paper/75 font-light tracking-wide hover:text-paper transition-colors duration-300 focus-visible:text-paper focus-visible:outline-none"
               >
                 Privacy
               </Link>
-              <p className="font-sans text-xs text-paper/50 font-light tracking-wide">
+              <p className="font-sans text-xs text-paper/75 font-light tracking-wide">
                 Patrick Barrett · Timothy Johnson · Cambridge
               </p>
             </div>

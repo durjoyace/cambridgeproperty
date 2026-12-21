@@ -16,6 +16,7 @@ const routes: RouteObject[] = [
       { path: "case-studies", Component: lazy(() => import("./pages/CaseStudies")) },
       { path: "sell-your-property", Component: lazy(() => import("./pages/SellYourProperty")) },
       { path: "partners", Component: lazy(() => import("./pages/Partners")) },
+      { path: "about/:anchor", Component: lazy(() => import("./pages/Principal")) },
       { path: "about", Component: lazy(() => import("./pages/About")) },
       { path: "contact", Component: lazy(() => import("./pages/Contact")) },
       { path: "insights", Component: lazy(() => import("./pages/Insights")) },

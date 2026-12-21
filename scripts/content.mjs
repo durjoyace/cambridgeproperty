@@ -20,7 +20,7 @@ function check(field, value, path) {
   assert(typeof value === 'string' && value.trim(),path+' is required')
   if (field.pattern) assert(new RegExp(field.pattern).test(value),path+' has an invalid format')
   if (field.type === 'select') assert(field.options.values.includes(value),path+' has an invalid choice')
-  if (field.name === 'date' && field.pattern) assert(new Date(value).toJSON()?.slice(0,10)===value,path+' needs a valid calendar date')
+  if (['date','modified'].includes(field.name) && field.pattern) assert(new Date(value).toJSON()?.slice(0,10)===value,path+' needs a valid calendar date')
   if (field.name === 'url') assert(new URL(value).protocol==='https:',path+' needs an HTTPS link')
   if (field.name === 'href' || field.name === 'canonical') assert(/^\/[a-z0-9-]*$/.test(value),path+' needs a site path')
   if (field.type === 'image') assert(/^\/uploads\/[\w .-]+\.(jpg|jpeg|png|webp|avif|svg)$/i.test(value) && fs.existsSync('public'+value),path+' needs an existing uploaded image')
@@ -39,6 +39,16 @@ export function validate(changes={}) {
       assert(!paths.includes(path),'Duplicate URL '+path)
       paths.push(path)
     }
+  }
+  const anchors = new Set(['principals','letter','main-content','navigation'])
+  for(const {anchor,projects} of data.About.principals) {
+    for(const slug of projects || []) assert(paths.includes('/portfolio/'+slug),'Unknown principal project '+slug)
+    assert(!anchors.has(anchor),'Duplicate profile link '+anchor)
+    anchors.add(anchor)
+    paths.push('/about/' + anchor)
+  }
+  for(const post of data.insights.blogPosts) {
+    assert(!post.modified || post.modified >= post.date,'Update precedes publication')
   }
   for(const item of data.featured.portfolioItems) {
     if(item.slug) assert(paths.includes('/portfolio/'+item.slug),'Unknown homepage property '+item.slug)

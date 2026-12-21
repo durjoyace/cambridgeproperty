@@ -13,7 +13,7 @@ export default function CaseStudyCard({ study }: Props) {
         <div className="relative h-64 md:h-72 overflow-hidden bg-paper-warm">
           <img
             src={study.image}
-            alt={study.title}
+            alt={study.imageAlt || study.title}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1.2s] ease-out"
             loading="lazy"
             width={600}
@@ -27,8 +27,8 @@ export default function CaseStudyCard({ study }: Props) {
       ) : (
         <div className="relative h-48 bg-paper-warm flex items-center justify-center">
           <div className="text-center">
-            <div className="font-serif text-4xl text-brass/40 tracking-tight">{study.units}</div>
-            <div className="font-sans text-[9px] tracking-[0.3em] uppercase text-ink/40 mt-1">Units</div>
+            <div className="font-serif text-4xl text-brass/40 tracking-tight">{study.units || study.status}</div>
+            <div className="font-sans text-[9px] tracking-[0.3em] uppercase text-ink/40 mt-1">{study.units ? "Units" : "Status"}</div>
           </div>
           <span className="absolute top-5 left-5 font-sans text-[9px] tracking-[0.22em] uppercase text-ink bg-paper/90 backdrop-blur-sm px-3 py-1.5 border border-ink/15">
             {study.assetType}
@@ -45,7 +45,7 @@ export default function CaseStudyCard({ study }: Props) {
             {study.title}
           </h3>
           <p className="font-sans text-xs text-ink/65">
-            {study.location} &middot; {study.units} units &middot; {study.strategy}
+            {study.location} &middot; {study.units && <>{study.units} units &middot; </>}{study.strategy}
           </p>
         </div>
         <p className="font-serif text-sm text-ink/80 leading-[1.65] mb-6">

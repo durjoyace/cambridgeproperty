@@ -1,6 +1,5 @@
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
-import { PageHeader } from "@/components/brand/PageHeader";
 import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -53,7 +52,6 @@ export default function Privacy() {
 
       <section className="pt-8 md:pt-10 pb-20 md:pb-28 bg-paper" ref={sectionRef}>
         <div className="container mx-auto px-6 md:px-12 max-w-4xl" data-reveal>
-          <PageHeader label="Legal" descriptor="Privacy & your information" />
 
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
             Privacy Policy

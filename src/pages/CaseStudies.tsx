@@ -9,15 +9,14 @@ import { caseStudies } from "@/lib/data/case-studies";
 import { PAGE_META } from "@/lib/seo/metadata";
 import { itemListSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { PageHeader } from "@/components/brand/PageHeader";
 
 const caseStudyFaqs = copy.caseStudyFaqs;
 
 const stats = [
-  { value: "$45M", label: "Ground-up development" },
-  { value: "$37.75M", label: "Institutional financing" },
-  { value: "75+", label: "Doors held &amp; managed" },
-  { value: "Active", label: "Pipeline in Northeast" },
+  { value: "$45M", label: "907 Main project budget" },
+  { value: "$37.75M", label: "907 Main financing" },
+  { value: "75", label: "Managed spaces" },
+  { value: "7–0", label: "17 Story preservation vote in principle" },
 ];
 
 export default function CaseStudies() {
@@ -45,24 +44,18 @@ export default function CaseStudies() {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-20 bg-paper" ref={sectionRef}>
+      <section className="pt-10 md:pt-16 pb-12 bg-paper" ref={sectionRef}>
         <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <PageHeader
-            label="Case Studies"
-            descriptor="Selected work, written up"
-          />
 
           <div className="max-w-4xl">
             <p className="font-serif italic text-base md:text-lg text-brass mb-6">
               Selected work
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
-              The underwriting, the execution, the judgment call.
+              Cambridge development case studies.
             </h1>
             <p className="font-serif text-lg md:text-xl leading-[1.7] text-ink/85 max-w-2xl">
-              These are the decisions we'd be proud to be judged on later. Each
-              asset sourced directly, entitled through complex municipal process,
-              and operated as a long-term hold.
+              See how the principals financed 907 Main and approached preservation on Story Street. <Link to="/portfolio" className="underline underline-offset-4">Browse the portfolio</Link>.
             </p>
           </div>
         </div>
@@ -71,15 +64,15 @@ export default function CaseStudies() {
       {/* Stats band */}
       <section className="bg-paper">
         <div className="container mx-auto px-6 md:px-12 max-w-6xl">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-ink/10 border border-ink/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/10 border border-ink/10">
             {stats.map((s, i) => (
-              <div key={i} className="bg-paper p-8 md:p-10 text-center">
+              <div key={i} className="bg-paper p-4 sm:p-8 md:p-10 text-center">
                 <div
                   className="font-serif text-2xl md:text-3xl text-ink mb-2 tracking-tight"
                   dangerouslySetInnerHTML={{ __html: s.value }}
                 />
                 <div
-                  className="font-sans text-[10px] tracking-[0.22em] uppercase text-ink/65"
+                  className="font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65"
                   dangerouslySetInnerHTML={{ __html: s.label }}
                 />
               </div>
@@ -110,11 +103,11 @@ export default function CaseStudies() {
           </h2>
           <p className="font-serif italic text-paper/75 text-lg leading-[1.7] mb-10">
             We move quickly on opportunities that match the thesis. Submit
-            directly to the partners — 48-hour response, yes or no.
+            directly to the partners. We respond within 48 business hours.
           </p>
           <Link
             to="/sell-your-property"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
           >
             Direct acquisition <ArrowRight size={13} />
           </Link>
