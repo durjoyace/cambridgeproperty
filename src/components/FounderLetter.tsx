@@ -1,3 +1,4 @@
+import { letter } from "@/content/hero.json";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 /**
@@ -38,43 +39,16 @@ export default function FounderLetter() {
             style={{ textAlign: "justify", hyphens: "auto" }}
             data-reveal
           >
-            <p>
-              <span className="font-serif text-[2.6em] leading-[0.85] float-left mr-3 mt-1 text-ink font-normal tracking-tight">
-                M
-              </span>
-              ost of my career has been spent on the unglamorous side of
-              real estate &mdash; first as a Cambridge zoning attorney, then
-              negotiating Central Square&rsquo;s overlay amendments through
-              the City Council, then through five years of hearings and
-              neighborhood meetings before a wall was drawn at 907 Main. The
-              work that decides whether a project happens is rarely the work
-              that gets celebrated.
+            <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[2.6em] first-letter:leading-[0.85] first-letter:text-ink">
+              {letter.opening}
             </p>
             <p>
-              In those rooms, the firms making the strongest case for a
-              project were rarely the firms still operating the building five
-              years later. Capital traded the project to development,
-              development traded it to management, and by the time someone was
-              accountable for occupancy and capex the underwriting was three
-              teams old. The operating work is where returns are{" "}
-              <em className="text-brass font-serif italic">
-                made or lost.
-              </em>
+              {letter.observation}{" "}
+              <em className="text-brass font-serif italic">{letter.emphasis}</em>
             </p>
-            <p>
-              We built 907 Main the other way around: entitlement, financing,
-              construction, and operations under one roof. The hotel opened in
-              2024 as The Lark Cambridge; we still own and run it. That
-              experience became Thane &amp; Reeve. We acquire what we are
-              willing to operate, develop what we intend to hold, manage
-              in&#8209;house, and invest meaningful personal capital in every
-              transaction.
-            </p>
-            <p className="font-serif italic text-ink">
-              We will be small. We will be slow. We will walk from deals other
-              firms will do.
-            </p>
-            <p>That is the firm.</p>
+            <p>{letter.project}</p>
+            <p className="font-serif italic text-ink">{letter.pledge}</p>
+            <p>{letter.closing}</p>
           </article>
 
           {/* Signature plate */}

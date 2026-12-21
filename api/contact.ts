@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { Resend } from "resend";
 import { z } from "zod";
 import { escapeHtml, guardPublicPost, requireEnv } from "./_lib/security.js";

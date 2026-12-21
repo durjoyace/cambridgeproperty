@@ -1,0 +1,32 @@
+{
+  "pipelineTeaser": [
+    {
+      "numeral": "i.",
+      "label": "Mixed-use · 180 units",
+      "market": "Boston MSA",
+      "strategy": "Ground-up development",
+      "status": "Under LOI"
+    },
+    {
+      "numeral": "ii.",
+      "label": "Self-storage portfolio · 4 assets",
+      "market": "MA / RI",
+      "strategy": "Stabilized acquisition",
+      "status": "Diligence"
+    },
+    {
+      "numeral": "iii.",
+      "label": "Adaptive reuse · 120 units",
+      "market": "Providence",
+      "strategy": "Value-add + conversion",
+      "status": "Sourced"
+    },
+    {
+      "numeral": "iv.",
+      "label": "Last-mile industrial",
+      "market": "Outer Boroughs NY",
+      "strategy": "Recapitalization",
+      "status": "Sourced"
+    }
+  ]
+}

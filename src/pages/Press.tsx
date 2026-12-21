@@ -76,7 +76,7 @@ export default function Press() {
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="font-serif italic text-sm text-ink/65">
-                      {new Date(item.date).toLocaleDateString("en-US", {
+                      {new Date(item.date).toLocaleDateString("en-US", { timeZone: "UTC",
                         year: "numeric",
                         month: "short",
                       })}

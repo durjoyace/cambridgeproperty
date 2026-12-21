@@ -1,65 +1,11 @@
+import copy from "@/content/featured.json";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import hotel907 from "@/assets/907-main.jpg?format=webp&as=url";
-import building2 from "@/assets/building-2.jpg?format=webp&as=url";
-import storyStreet from "@/assets/17-story-street.jpg?format=webp&as=url";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
-const portfolioItems = [
-  {
-    slug: "907-main-hotel",
-    label: "907 Main — The Lark Cambridge",
-    location: "Central Square, Cambridge",
-    units: "67 keys",
-    description:
-      "Ground-up boutique hotel developed through Cambridge's complex entitlement process. $37.75M institutional financing, designed by Gensler Boston, now operating as The Lark Cambridge.",
-    tag: "Development",
-    image: hotel907,
-  },
-  {
-    slug: "17-story-street",
-    label: "17 Story Street — Harriet Jacobs House",
-    location: "Harvard Square, Cambridge",
-    units: "50+ homes",
-    description:
-      "Historic preservation of a significant African American heritage site paired with new residential construction. Cambridge Historical Commission approved 7–0 after five years of community work.",
-    tag: "Preservation + Development",
-    image: storyStreet,
-  },
-  {
-    slug: undefined,
-    label: "Stabilized Portfolio",
-    location: "Cambridge & Somerville",
-    units: "75 doors",
-    description:
-      "Vertically-integrated ownership and operations across 63 residential units and 12 retail spaces — the operating base that Thane & Reeve Management runs in-house.",
-    tag: "Held · Managed",
-    image: building2,
-  },
-];
+const portfolioItems = copy.portfolioItems;
 
-const trackRecord = [
-  {
-    value: "$45M",
-    label: "Capital developed",
-    sub: "907 Main · ground-up boutique hotel",
-  },
-  {
-    value: "$37.75M",
-    label: "Institutional financing",
-    sub: "Construction debt closed on principal balance sheet",
-  },
-  {
-    value: "192",
-    label: "Doors & keys, portfolio-wide",
-    sub: "Across development, preservation & operations",
-  },
-  {
-    value: "Boston · NYC",
-    label: "Primary corridor",
-    sub: "Northeast markets, twenty years operated",
-  },
-];
+const trackRecord = copy.trackRecord;
 
 export default function PortfolioSection() {
   const sectionRef = useScrollReveal<HTMLElement>();

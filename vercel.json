@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/admin",
+      "destination": "https://app.pagescms.org/",
+      "permanent": false
+    },
+    {
       "source": "/sell",
       "destination": "/sell-your-property",
       "permanent": true

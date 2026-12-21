@@ -12,7 +12,7 @@ const queryClient = new QueryClient();
 /**
  * Root layout route. Holds the app-wide providers and chrome (nav, footer,
  * grain, analytics) and renders the matched page via <Outlet />. The router
- * and document-head context are provided by vite-react-ssg.
+ * and document-head context are provided by the application entry points.
  */
 export default function Layout() {
   return (

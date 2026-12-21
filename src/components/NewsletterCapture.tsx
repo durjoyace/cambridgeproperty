@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 /**
@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
  * Paper-tinted line input with brass submit affordance.
  */
 export default function NewsletterCapture() {
+  const emailId = useId();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -43,14 +44,14 @@ export default function NewsletterCapture() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <label
-        htmlFor="newsletter-email"
+        htmlFor={emailId}
         className="font-sans text-[10px] tracking-[0.24em] uppercase text-paper/55"
       >
         Investor updates — to your inbox
       </label>
       <div className="flex gap-0">
         <input
-          id="newsletter-email"
+          id={emailId}
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

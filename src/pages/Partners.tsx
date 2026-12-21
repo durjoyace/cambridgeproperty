@@ -1,3 +1,4 @@
+import copy from "@/content/Partners.json";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
@@ -6,36 +7,13 @@ import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { PageHeader } from "@/components/brand/PageHeader";
 
-const vendorCategories = [
-  { name: "General contractors", description: "Full-scope renovation and construction for multifamily and mixed-use." },
-  { name: "Architects", description: "Design and permitting across unit renovations, additions, and common areas." },
-  { name: "Plumbing", description: "Emergency service, repiping, and fixture upgrades across the portfolio." },
-  { name: "Electrical", description: "Panel upgrades, code compliance, and EV-charging infrastructure." },
-  { name: "HVAC", description: "System installation, seasonal maintenance, and efficiency retrofits." },
-  { name: "Legal", description: "Real estate transactions, landlord-tenant, and regulatory compliance." },
-  { name: "Insurance", description: "Property and liability coverage tailored to multifamily portfolios." },
-  { name: "Environmental", description: "Lead, asbestos, and Phase I / II assessments for acquisitions." },
-];
+const vendorCategories = copy.vendorCategories;
 
-const partnerBenefits = [
-  "Consistent project volume across a held portfolio",
-  "Long-term relationships — not one-off work orders",
-  "Professional billing, prompt payment",
-  "Direct access to ownership — no layers in between",
-];
+const partnerBenefits = copy.partnerBenefits;
 
-const partnerCriteria = [
-  "Licensed and insured in the Commonwealth",
-  "Northeast service-area availability",
-  "Competitive pricing with transparent estimates",
-  "Responsive communication and reliable scheduling",
-];
+const partnerCriteria = copy.partnerCriteria;
 
-const howItWorks = [
-  { step: "i.", title: "Introduce", description: "Send company info, license details, and areas of specialization." },
-  { step: "ii.", title: "Qualify", description: "We verify credentials, check references, and assess fit with the portfolio." },
-  { step: "iii.", title: "Engage", description: "Approved vendors enter the preferred network and receive opportunities." },
-];
+const howItWorks = copy.howItWorks;
 
 export default function Partners() {
   const heroRef = useScrollReveal<HTMLElement>();

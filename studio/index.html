@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thane &amp; Reeve · Editorial desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2efe7;color:#161814;font:15px/1.5 system-ui}header,footer{background:#161814;color:#f7f4ed;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 5vw;flex-wrap:wrap}header strong{font:24px Georgia}small{font-size:11px;letter-spacing:.15em;text-transform:uppercase}main{display:grid;grid-template-columns:240px minmax(0,760px);gap:5vw;max-width:1180px;margin:40px auto;padding:0 4vw}nav{display:flex;flex-direction:column;gap:3px}button,a{cursor:pointer;font:inherit;border:none;padding:10px 14px;text-decoration:none;background:#e8e2d6;color:#161814}nav button{text-align:left;background:none;font-size:14px}button:hover,button[aria-current=true],button.primary{background:#755829;color:white}h1{font:normal clamp(32px,4vw,46px)/1.1 Georgia;margin:10px 0 28px}label,summary,b{display:block;font-weight:550;margin:16px 0 6px}summary{display:list-item;cursor:pointer;overflow-wrap:anywhere}details{padding:0 16px 14px;border:1px solid #d4cbb9;margin:10px 0;background:#faf8f2}input,textarea,select{display:block;width:100%;min-width:0;font:16px/1.55 Georgia;padding:11px;background:white;border:1px solid #bcb4a2;color:inherit;margin-top:6px}textarea{resize:vertical}input:read-only{background:#eeeae1}footer{position:sticky;bottom:0;justify-content:flex-end}output{margin-right:auto;font-size:14px}aside{font:14px system-ui;color:#65512c;margin:6px 0}article{border-left:2px solid #c7b795;padding-left:14px;margin:16px 0}article button{font-size:13px;margin:5px 5px 0 0}img{max-width:150px;max-height:90px} @media(max-width:720px){main{display:block;margin:16px auto}nav{flex-direction:row;overflow:auto;margin-bottom:24px}nav button{white-space:nowrap}footer{gap:6px;padding:8px}output{width:100%}}
+</style>
+<header><strong>Thane &amp; Reeve</strong><small>Editorial desk &nbsp; / &nbsp; Local copy</small></header>
+<main><nav aria-label="Sections"></nav><section><small>Website content</small><h1></h1><form></form></section></main>
+<footer><output aria-live="polite">Changes stay on this machine.</output><button id="reset">Discard edits</button><a target="_blank" rel="noopener">Preview ↗</a><button id="save" class="primary">Save locally</button></footer>
+<script type="module">
+const $=s=>document.querySelector(s)
+const sections=await fetch('/sections').then(r=>r.json())
+let current,data,dirty=false
+const el=(parent,tag,text='')=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+const button=(parent,label,fn)=>{const b=el(parent,'button',label);b.type='button';b.onclick=fn;return b}
+const changed=()=>{dirty=true;$('output').textContent='Unsaved changes'}
+const empty=f=>f.list?[]:f.type==='object'?{}:''
+function render(parent,f,obj,key){
+ const value=obj[key]??empty(f)
+ if(f.list){
+   el(parent,'b',f.label)
+   const group=el(parent,'div'),item={...f,list:false,required:true}
+   function redraw(edit=true){
+     if(edit)changed()
+     if(value.length)obj[key]=value;else delete obj[key]
+     group.replaceChildren()
+     value.forEach((entry,i)=>{
+       const row=el(group,'article')
+       render(row,{...item,label:entry.title||entry.headline||entry.name||entry.question||entry.label||f.label+' '+(i+1)},value,i)
+       if(i)button(row,'Move up',()=>{[value[i-1],value[i]]=[value[i],value[i-1]];redraw()})
+       if(value.length>(f.required?1:0))button(row,'Remove',()=>{if(confirm('Remove this item from the draft?')){value.splice(i,1);redraw()}})
+     })
+   }
+   redraw(false)
+   button(parent,'+ Add item',()=>{value.push(empty(item));redraw();const d=group.lastElementChild.querySelector('details');if(d)d.open=true;group.lastElementChild.scrollIntoView({block:'center'})})
+ }else if(f.type==='object'){
+   obj[key]=value
+   const d=el(parent,'details');el(d,'summary',f.label)
+   for(const child of f.fields)render(d,child,value,child.name)
+ }else{
+   const label=el(parent,'label',f.label+(f.required?'':' (optional)'))
+   const input=el(label,f.type==='select'?'select':['text','rich-text'].includes(f.type)?'textarea':'input')
+   if(f.options){el(input,'option','');for(const option of f.options.values)el(input,'option',option)}
+   if(f.type==='number')input.type='number'
+   if(f.type==='rich-text')el(parent,'aside','Markdown • ## heading, **bold**, - list item')
+   if(f.description)el(parent,'aside',f.description)
+   if(f.type==='image'){el(parent,'aside','Existing /uploads/ path. Use Pages CMS to upload new media.');if(value.startsWith('/uploads/'))el(parent,'img').src='http://127.0.0.1:4187'+value}
+   input.value=value;input.readOnly=!!f.readonly;input.rows=f.type==='rich-text'?20:5
+   input.oninput=()=>{changed();if(!input.value&&!f.required)delete obj[key];else obj[key]=f.type==='number'?input.valueAsNumber:input.value}
+ }
+}
+function open(s){
+ if(dirty&&!confirm('Discard unsaved changes?'))return
+ dirty=false;current=s;data=structuredClone(s.value)
+ $('h1').textContent=s.label;$('form').replaceChildren()
+ $('output').textContent='Changes stay on this machine.'
+ const path={hero:'',Index:'',featured:'',search:'',properties:'portfolio',SellYourProperty:'sell-your-property',CaseStudies:'case-studies'}[s.name]??s.name.toLowerCase()
+ $('a').href='http://127.0.0.1:4187/'+path
+ for(const b of $('nav').children)b.setAttribute('aria-current',b.textContent===s.label)
+ for(const f of s.fields)render($('form'),f,data,f.name)
+ window.scrollTo(0,0)
+}
+for(const s of sections)button($('nav'),s.label,()=>open(s))
+$('form').onsubmit=e=>e.preventDefault()
+$('#reset').onclick=()=>open(current)
+$('#save').onclick=async()=>{
+ const section=current,snapshot=structuredClone(data)
+ try{
+ const r=await fetch('/save/'+section.name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({base:section.value,value:snapshot})})
+ const message=await r.json()
+ if(r.ok)section.value=snapshot
+ if(current===section){$('output').textContent=message;if(r.ok)dirty=JSON.stringify(snapshot)!==JSON.stringify(data)}
+ }catch{$('output').textContent='Save failed. Check the local server.'}
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+open(sections[0])
+</script></html>

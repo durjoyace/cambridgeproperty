@@ -1,3 +1,4 @@
+import copy from "@/content/CaseStudies.json";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -10,23 +11,7 @@ import { itemListSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { PageHeader } from "@/components/brand/PageHeader";
 
-const caseStudyFaqs = [
-  {
-    question: "What is the firm's acquisition strategy?",
-    answer:
-      "We target multifamily, mixed-use, urban retail, and specialty commercial across the Northeast, and we underwrite to hold. Basis discipline and downside protection come first; upside is earned through operational improvements and entitlement value creation.",
-  },
-  {
-    question: "What size deals does the firm underwrite?",
-    answer:
-      "Generally $5M–$75M of equity, with flexibility for strategic portfolios. This size range is where our vertically-integrated, principal-led approach compounds — small enough to be underwritten personally, large enough for meaningful operational economics.",
-  },
-  {
-    question: "How does Thane & Reeve create value?",
-    answer:
-      "Three vectors. Operational alpha — in-house management, sub-four-hour maintenance response, institutional reporting. Entitlement value creation — zoning, regulatory navigation, and the political capital to see a development through. Disciplined capital improvements — targeted capex to unlock embedded rent growth.",
-  },
-];
+const caseStudyFaqs = copy.caseStudyFaqs;
 
 const stats = [
   { value: "$45M", label: "Ground-up development" },

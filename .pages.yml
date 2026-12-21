@@ -1,0 +1,1098 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: hero
+    label: Homepage introduction
+    type: file
+    path: src/content/hero.json
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: emphasis
+        label: Emphasis
+        type: string
+        required: true
+      - name: intro
+        label: Intro
+        type: text
+        required: true
+      - name: capital
+        label: Capital
+        type: string
+        required: true
+      - name: doors
+        label: Doors
+        type: string
+        required: true
+      - name: closing
+        label: Closing
+        type: string
+        required: true
+      - name: aboutButton
+        label: About Button
+        type: string
+        required: true
+      - name: submitButton
+        label: Submit Button
+        type: string
+        required: true
+      - name: letter
+        type: object
+        label: Founder letter
+        required: true
+        fields:
+          - name: opening
+            label: Opening
+            type: text
+            required: true
+          - name: observation
+            label: Observation
+            type: text
+            required: true
+          - name: emphasis
+            label: Emphasis
+            type: text
+            required: true
+          - name: project
+            label: Project
+            type: text
+            required: true
+          - name: pledge
+            label: Pledge
+            type: text
+            required: true
+          - name: closing
+            label: Closing
+            type: text
+            required: true
+  - name: featured
+    label: Homepage portfolio and figures
+    type: file
+    path: src/content/featured.json
+    fields:
+      - name: portfolioItems
+        label: Portfolio Items
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: slug
+            label: Slug
+            type: string
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Permanent URL ending. Keep unchanged for existing pages.
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+            required: true
+          - name: units
+            label: Units
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: tag
+            label: Tag
+            type: string
+            required: true
+          - name: image
+            label: Image
+            type: image
+            required: true
+      - name: trackRecord
+        label: Track Record
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: value
+            label: Value
+            type: string
+            required: true
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: sub
+            label: Sub
+            type: string
+            required: true
+  - name: properties
+    label: Portfolio and case studies
+    type: file
+    path: src/content/properties.json
+    fields:
+      - name: caseStudies
+        label: Case Studies
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: slug
+            label: Slug
+            type: string
+            required: true
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Permanent URL ending. Keep unchanged for existing pages.
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+            required: true
+          - name: units
+            label: Units
+            type: number
+            required: true
+          - name: assetType
+            label: Asset Type
+            type: string
+            required: true
+          - name: strategy
+            label: Strategy
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: select
+            required: true
+            options:
+              values:
+                - Active
+                - Stabilized
+                - In Development
+                - Planning
+          - name: statusDetail
+            label: Status Detail
+            type: string
+            required: true
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: highlights
+            label: Highlights
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: metrics
+            label: Metrics
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: string
+                required: true
+          - name: performanceSnapshot
+            label: Performance Snapshot
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: string
+                required: true
+              - name: context
+                label: Context
+                type: string
+                required: true
+          - name: neighborhood
+            label: Neighborhood
+            type: string
+            required: true
+          - name: fullDescription
+            label: Full Description
+            type: text
+            required: true
+          - name: timeline
+            label: Timeline
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: date
+                label: Date
+                type: string
+                required: true
+              - name: event
+                label: Event
+                type: string
+                required: true
+          - name: detailMetrics
+            label: Detail Metrics
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: string
+                required: true
+  - name: insights
+    label: Insights
+    type: file
+    path: src/content/insights.json
+    fields:
+      - name: blogPosts
+        label: Blog Posts
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: slug
+            label: Slug
+            type: string
+            required: true
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Permanent URL ending. Keep unchanged for existing pages.
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: string
+            required: true
+            pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: excerpt
+            label: Excerpt
+            type: text
+            required: true
+          - name: author
+            label: Author
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: string
+            required: true
+          - name: readTime
+            label: Read Time
+            type: string
+            required: true
+          - name: body
+            label: Body
+            type: rich-text
+            required: true
+  - name: press
+    label: Press and public record
+    type: file
+    path: src/content/press.json
+    fields:
+      - name: pressItems
+        label: Press Items
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: headline
+            label: Headline
+            type: string
+            required: true
+          - name: source
+            label: Source
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: string
+            required: true
+            pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          - name: url
+            label: Url
+            type: text
+            required: true
+            pattern: ^https://[^ ]+$
+          - name: excerpt
+            label: Excerpt
+            type: text
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - Development
+                - Community
+                - Policy
+                - Finance
+                - Zoning
+      - name: publicRecord
+        label: Public Record
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: sources
+            label: Sources
+            type: object
+            list:
+              min: 1
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: url
+                label: Url
+                type: text
+                required: true
+                pattern: ^https://[^ ]+$
+          - name: approval
+            label: Approval
+            type: string
+  - name: Index
+    label: Homepage questions
+    type: file
+    path: src/content/Index.json
+    fields:
+      - name: homeFaqs
+        label: Home Faqs
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+  - name: About
+    label: About the principals
+    type: file
+    path: src/content/About.json
+    fields:
+      - name: principals
+        label: Principals
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: credential
+            label: Credential
+            type: string
+            required: true
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: bio
+            label: Bio
+            type: text
+            required: true
+          - name: focus
+            label: Focus
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: schema
+            label: Schema
+            type: object
+            required: true
+            fields:
+              - name: name
+                label: Name
+                type: string
+                required: true
+              - name: jobTitle
+                label: Job Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+          - name: homeRole
+            label: Homepage role
+            type: text
+            required: true
+          - name: homeCredential
+            label: Homepage credential
+            type: text
+            required: true
+          - name: homeSummary
+            label: Homepage summary
+            type: text
+            required: true
+          - name: quote
+            label: Homepage quote
+            type: text
+            required: true
+  - name: Capital
+    label: Capital
+    type: file
+    path: src/content/Capital.json
+    fields:
+      - name: content
+        label: Content
+        type: object
+        required: true
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+            required: true
+          - name: thesis
+            label: Thesis
+            type: text
+            required: true
+          - name: narrative
+            label: Narrative
+            type: text
+            required: true
+            list:
+              min: 1
+          - name: focusLabel
+            label: Focus Label
+            type: string
+            required: true
+          - name: focusItems
+            label: Focus Items
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: head
+            label: Head
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: email
+                label: Email
+                type: string
+                required: true
+          - name: sisters
+            label: Sisters
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: division
+                label: Division
+                type: string
+                required: true
+                readonly: true
+              - name: href
+                label: Href
+                type: string
+                required: true
+                readonly: true
+              - name: tag
+                label: Tag
+                type: string
+                required: true
+  - name: Development
+    label: Development
+    type: file
+    path: src/content/Development.json
+    fields:
+      - name: content
+        label: Content
+        type: object
+        required: true
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+            required: true
+          - name: thesis
+            label: Thesis
+            type: text
+            required: true
+          - name: narrative
+            label: Narrative
+            type: text
+            required: true
+            list:
+              min: 1
+          - name: focusLabel
+            label: Focus Label
+            type: string
+            required: true
+          - name: focusItems
+            label: Focus Items
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: head
+            label: Head
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: email
+                label: Email
+                type: string
+                required: true
+          - name: sisters
+            label: Sisters
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: division
+                label: Division
+                type: string
+                required: true
+                readonly: true
+              - name: href
+                label: Href
+                type: string
+                required: true
+                readonly: true
+              - name: tag
+                label: Tag
+                type: string
+                required: true
+  - name: Management
+    label: Management
+    type: file
+    path: src/content/Management.json
+    fields:
+      - name: content
+        label: Content
+        type: object
+        required: true
+        fields:
+          - name: subtitle
+            label: Subtitle
+            type: string
+            required: true
+          - name: thesis
+            label: Thesis
+            type: text
+            required: true
+          - name: narrative
+            label: Narrative
+            type: text
+            required: true
+            list:
+              min: 1
+          - name: focusLabel
+            label: Focus Label
+            type: string
+            required: true
+          - name: focusItems
+            label: Focus Items
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: head
+            label: Head
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: role
+                label: Role
+                type: string
+                required: true
+              - name: email
+                label: Email
+                type: string
+                required: true
+          - name: sisters
+            label: Sisters
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: division
+                label: Division
+                type: string
+                required: true
+                readonly: true
+              - name: href
+                label: Href
+                type: string
+                required: true
+                readonly: true
+              - name: tag
+                label: Tag
+                type: string
+                required: true
+      - name: managementFaqs
+        label: Management Faqs
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+  - name: Contact
+    label: Contact details
+    type: file
+    path: src/content/Contact.json
+    fields:
+      - name: contactInfo
+        label: Contact Info
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values:
+                - Mail
+                - MapPin
+                - Clock
+            required: true
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: value
+            label: Value
+            type: string
+            required: true
+  - name: Partners
+    label: Partners
+    type: file
+    path: src/content/Partners.json
+    fields:
+      - name: vendorCategories
+        label: Vendor Categories
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: string
+            required: true
+      - name: partnerBenefits
+        label: Partner Benefits
+        type: string
+        required: true
+        list:
+          min: 1
+      - name: partnerCriteria
+        label: Partner Criteria
+        type: string
+        required: true
+        list:
+          min: 1
+      - name: howItWorks
+        label: How It Works
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: step
+            label: Step
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: string
+            required: true
+  - name: Portfolio
+    label: Pipeline
+    type: file
+    path: src/content/Portfolio.json
+    fields:
+      - name: pipelineTeaser
+        label: Pipeline Teaser
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: numeral
+            label: Numeral
+            type: string
+            required: true
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: market
+            label: Market
+            type: string
+            required: true
+          - name: strategy
+            label: Strategy
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: string
+            required: true
+  - name: SellYourProperty
+    label: Acquisition criteria and questions
+    type: file
+    path: src/content/SellYourProperty.json
+    fields:
+      - name: acquisitionCriteria
+        label: Acquisition Criteria
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: value
+            label: Value
+            type: string
+            required: true
+      - name: faqs
+        label: Faqs
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+  - name: CaseStudies
+    label: Case study questions
+    type: file
+    path: src/content/CaseStudies.json
+    fields:
+      - name: caseStudyFaqs
+        label: Case Study Faqs
+        type: object
+        required: true
+        list:
+          min: 1
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+  - name: search
+    label: Search titles and descriptions
+    type: file
+    path: src/content/search.json
+    fields:
+      - name: PAGE_META
+        label: Page metadata
+        type: object
+        required: true
+        fields:
+          - name: home
+            label: Home
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: capital
+            label: Capital
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: development
+            label: Development
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: management
+            label: Management
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: caseStudies
+            label: Case Studies
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: sellYourProperty
+            label: Sell Your Property
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: partners
+            label: Partners
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: about
+            label: About
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: contact
+            label: Contact
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: portfolio
+            label: Portfolio
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true
+          - name: insights
+            label: Insights
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: canonical
+                label: Canonical
+                type: string
+                required: true
+                readonly: true

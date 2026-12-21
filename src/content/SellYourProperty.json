@@ -1,0 +1,50 @@
+{
+  "acquisitionCriteria": [
+    {
+      "label": "Asset type",
+      "value": "Multifamily · mixed-use · urban retail · specialty commercial"
+    },
+    {
+      "label": "Geography",
+      "value": "Boston–NYC corridor, with particular focus on Massachusetts and Rhode Island"
+    },
+    {
+      "label": "Transaction size",
+      "value": "$5M – $75M equity, flexible for strategic portfolios"
+    },
+    {
+      "label": "Strategy",
+      "value": "Stabilized, value-add, adaptive reuse, recapitalization, sale-leaseback"
+    },
+    {
+      "label": "Structure",
+      "value": "Direct buyer. Deal-by-deal. GP capital in every transaction"
+    },
+    {
+      "label": "Response",
+      "value": "48 business hours, yes or no"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who reviews my submission?",
+      "answer": "Every submission is read by a principal — Patrick Barrett or Timothy Johnson. No analysts, no brokers, no investment committee lag."
+    },
+    {
+      "question": "Is my information confidential?",
+      "answer": "Yes. Submissions go to the principals only. We never list, broker, forward, or aggregate property information. Your file is held with the same discretion we would want for our own property."
+    },
+    {
+      "question": "What are you actually buying?",
+      "answer": "Multifamily, mixed-use, urban retail, selective adaptive reuse, and specialty commercial (self-storage, last-mile industrial). We consider both stabilized and value-add opportunities, and we weight toward deals where the numbers are disciplined and the basis is right."
+    },
+    {
+      "question": "How quickly do you move?",
+      "answer": "48 business hours to a yes or no. For deals that match, we schedule a principal-to-principal conversation within the first week. We underwrite quickly because we're not waiting on a committee."
+    },
+    {
+      "question": "Do I need a broker?",
+      "answer": "No. We prefer working directly with owners — it eliminates broker fees and keeps the process confidential. If you already have a broker engaged, we will work through them."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import { Helmet as Head } from "react-helmet-async";
 
 interface SEOHeadProps {
   title: string;
@@ -86,7 +86,7 @@ export default function SEOHead({
 
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(s)}
+          {JSON.stringify(s).replace(/</g, "\\u003c")}
         </script>
       ))}
     </Head>
