@@ -1,3 +1,4 @@
+import copy from "@/content/Portfolio.json";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -9,36 +10,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import building2 from "@/assets/building-2.jpg?format=webp&as=url";
 import { PageHeader } from "@/components/brand/PageHeader";
 
-const pipelineTeaser = [
-  {
-    numeral: "i.",
-    label: "Mixed-use · 180 units",
-    market: "Boston MSA",
-    strategy: "Ground-up development",
-    status: "Under LOI",
-  },
-  {
-    numeral: "ii.",
-    label: "Self-storage portfolio · 4 assets",
-    market: "MA / RI",
-    strategy: "Stabilized acquisition",
-    status: "Diligence",
-  },
-  {
-    numeral: "iii.",
-    label: "Adaptive reuse · 120 units",
-    market: "Providence",
-    strategy: "Value-add + conversion",
-    status: "Sourced",
-  },
-  {
-    numeral: "iv.",
-    label: "Last-mile industrial",
-    market: "Outer Boroughs NY",
-    strategy: "Recapitalization",
-    status: "Sourced",
-  },
-];
+const pipelineTeaser = copy.pipelineTeaser;
 
 export default function Portfolio() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -208,7 +180,7 @@ export default function Portfolio() {
             </div>
 
             <div className="border-t border-ink/20">
-              <div className="grid grid-cols-12 gap-4 py-4 border-b border-ink/15 font-sans text-[10px] tracking-[0.24em] uppercase text-ink/65">
+              <div className="hidden sm:grid grid-cols-12 gap-4 py-4 border-b border-ink/15 font-sans text-[10px] tracking-[0.24em] uppercase text-ink/65">
                 <div className="col-span-1">№</div>
                 <div className="col-span-5">Opportunity</div>
                 <div className="col-span-3">Strategy</div>
@@ -217,10 +189,10 @@ export default function Portfolio() {
               {pipelineTeaser.map((p) => (
                 <div
                   key={p.label}
-                  className="grid grid-cols-12 gap-4 py-6 border-b border-ink/10 items-center"
+                  className="grid grid-cols-2 sm:grid-cols-12 gap-4 py-6 border-b border-ink/10 items-center"
                 >
-                  <div className="col-span-1 font-serif italic text-brass">{p.numeral}</div>
-                  <div className="col-span-5">
+                  <div className="hidden sm:block col-span-1 font-serif italic text-brass">{p.numeral}</div>
+                  <div className="col-span-2 sm:col-span-5">
                     <div className="font-serif italic text-ink text-base md:text-lg">
                       {p.label}
                     </div>
@@ -228,10 +200,10 @@ export default function Portfolio() {
                       {p.market}
                     </div>
                   </div>
-                  <div className="col-span-3 font-sans text-sm text-ink/70">
+                  <div className="sm:col-span-3 font-sans text-sm text-ink/70">
                     {p.strategy}
                   </div>
-                  <div className="col-span-3 text-right">
+                  <div className="sm:col-span-3 text-right">
                     <span className="font-sans text-[10px] tracking-[0.22em] uppercase text-brass border border-brass/40 px-3 py-1.5">
                       {p.status}
                     </span>

@@ -1,3 +1,4 @@
+import copy from "@/content/About.json";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -5,52 +6,11 @@ import SEOHead from "@/components/seo/SEOHead";
 import { PAGE_META } from "@/lib/seo/metadata";
 import { personSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import patrickHeadshot from "@/assets/patrick-barrett.jpg?format=webp&as=url";
-import timPlaceholder from "@/assets/tim-johnson-placeholder.svg";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Ampersand } from "@/components/brand/Ampersand";
 import { PullQuote } from "@/components/brand/PullQuote";
 
-const principals = [
-  {
-    name: "Patrick Barrett",
-    role: "Founder & Managing Partner",
-    credential: "Cambridge zoning attorney · developer · Investment Committee chair",
-    image: patrickHeadshot,
-    bio: "Patrick spent twenty years on the operating and development side of real estate before he spent a day structuring capital. That order matters. He originated and developed the $45 million, 67-key 907 Main hotel in Central Square through one of the most complex entitlement processes in the country, authored the Central Square Overlay zoning amendments adopted by the Cambridge City Council in 2017, and led the 17 Story Street preservation project to unanimous Historical Commission approval. Most real estate firms are organized around the deal — origination teams hunt, capital teams raise, and the property becomes someone else's problem after the closing dinner. Patrick's view, formed over twenty years of being the person who inherited those closing dinners, is that the operating work is where real returns are made or lost, and that a firm should be built in a way that keeps ownership and operations under one accountable roof.",
-    focus: [
-      "Acquisitions & underwriting",
-      "Entitlement-led development",
-      "Investment committee & governance",
-      "LP correspondence",
-    ],
-    schema: {
-      name: "Patrick Barrett",
-      jobTitle: "Founder & Managing Partner, Thane & Reeve",
-      description:
-        "Founder and Managing Partner of Thane & Reeve. Cambridge zoning attorney, developer of the $45M 907 Main hotel, and author of the Central Square Overlay zoning amendments. Leads the firm's investment activity across the Northeast.",
-    },
-  },
-  {
-    name: "Timothy Johnson",
-    role: "Co-Founder & Partner",
-    credential: "Certified Property Manager · Named principal on $37.75M institutional financing",
-    image: timPlaceholder,
-    bio: "Tim is a Certified Property Manager (CPM) and a named principal on the $37.75 million institutional construction financing behind 907 Main. He runs Thane & Reeve Management: asset management, property-level operations, leasing strategy, capital planning, and quarterly investor reporting across the firm's portfolio. The firm's view is straightforward: most underperformance in real estate is operational, not strategic. Holding the operating function in-house is how Thane & Reeve stays accountable to its own underwriting — the team that holds the asset at year seven is the team that bought it at year one.",
-    focus: [
-      "Asset management & operations",
-      "Leasing strategy",
-      "Capital improvement execution",
-      "Quarterly LP reporting",
-    ],
-    schema: {
-      name: "Timothy Johnson",
-      jobTitle: "Co-Founder & Partner, Thane & Reeve",
-      description:
-        "Co-Founder and Partner at Thane & Reeve. Certified Property Manager and named principal on $37.75M institutional financing. Runs asset management and property operations across the firm's Northeast portfolio.",
-    },
-  },
-];
+const principals = copy.principals;
 
 export default function About() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -60,7 +20,7 @@ export default function About() {
       <SEOHead
         {...PAGE_META.about}
         schema={[
-          ...principals.map((p) => personSchema(p.schema)),
+          ...principals.map((p) => personSchema({ ...p.schema, name: p.name, jobTitle: p.role })),
           breadcrumbSchema([
             { name: "Home", url: "/" },
             { name: "About", url: "/about" },

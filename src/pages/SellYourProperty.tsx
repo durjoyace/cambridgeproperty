@@ -1,3 +1,4 @@
+import copy from "@/content/SellYourProperty.json";
 import { CheckCircle, Mail, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -10,42 +11,9 @@ import { faqSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { PageHeader } from "@/components/brand/PageHeader";
 
-const acquisitionCriteria = [
-  { label: "Asset type", value: "Multifamily · mixed-use · urban retail · specialty commercial" },
-  { label: "Geography", value: "Boston–NYC corridor, with particular focus on Massachusetts and Rhode Island" },
-  { label: "Transaction size", value: "$5M – $75M equity, flexible for strategic portfolios" },
-  { label: "Strategy", value: "Stabilized, value-add, adaptive reuse, recapitalization, sale-leaseback" },
-  { label: "Structure", value: "Direct buyer. Deal-by-deal. GP capital in every transaction" },
-  { label: "Response", value: "48 business hours, yes or no" },
-];
+const acquisitionCriteria = copy.acquisitionCriteria;
 
-const faqs = [
-  {
-    question: "Who reviews my submission?",
-    answer:
-      "Every submission is read by a principal — Patrick Barrett or Timothy Johnson. No analysts, no brokers, no investment committee lag.",
-  },
-  {
-    question: "Is my information confidential?",
-    answer:
-      "Yes. Submissions go to the principals only. We never list, broker, forward, or aggregate property information. Your file is held with the same discretion we would want for our own property.",
-  },
-  {
-    question: "What are you actually buying?",
-    answer:
-      "Multifamily, mixed-use, urban retail, selective adaptive reuse, and specialty commercial (self-storage, last-mile industrial). We consider both stabilized and value-add opportunities, and we weight toward deals where the numbers are disciplined and the basis is right.",
-  },
-  {
-    question: "How quickly do you move?",
-    answer:
-      "48 business hours to a yes or no. For deals that match, we schedule a principal-to-principal conversation within the first week. We underwrite quickly because we're not waiting on a committee.",
-  },
-  {
-    question: "Do I need a broker?",
-    answer:
-      "No. We prefer working directly with owners — it eliminates broker fees and keeps the process confidential. If you already have a broker engaged, we will work through them.",
-  },
-];
+const faqs = copy.faqs;
 
 export default function SellYourProperty() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -86,6 +54,9 @@ export default function SellYourProperty() {
               no brokers unless you want one. Principals evaluate every opportunity
               personally.
             </p>
+            <a className="inline-block mt-6 py-2 font-sans text-sm text-brass underline underline-offset-4" href="#inquiry">
+              Go to property form ↓
+            </a>
           </div>
         </div>
       </section>
@@ -168,7 +139,9 @@ export default function SellYourProperty() {
                   ))}
                 </div>
               </div>
-              <PropertySubmissionForm variant="full" />
+              <div id="inquiry" tabIndex={-1} className="scroll-mt-24">
+                <PropertySubmissionForm variant="full" />
+              </div>
               <div className="mt-6">
                 <PrivacyNotice />
               </div>

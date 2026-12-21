@@ -1,3 +1,4 @@
+import copy from "@/content/Contact.json";
 import { Mail, MapPin, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
@@ -7,36 +8,7 @@ import { contactPointSchema, breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Wordmark } from "@/components/brand/Wordmark";
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Firm",
-    value: "contact@thaneandreeve.com",
-    href: "mailto:contact@thaneandreeve.com",
-  },
-  {
-    icon: Mail,
-    label: "Capital · acquisitions",
-    value: "acquisitions@thaneandreeve.com",
-    href: "mailto:acquisitions@thaneandreeve.com",
-  },
-  {
-    icon: Mail,
-    label: "Management · operations",
-    value: "management@thaneandreeve.com",
-    href: "mailto:management@thaneandreeve.com",
-  },
-  {
-    icon: MapPin,
-    label: "Based",
-    value: "Boston, MA · Operating Boston–NYC corridor",
-  },
-  {
-    icon: Clock,
-    label: "Response",
-    value: "48 business hours · Mon–Fri",
-  },
-];
+const contactInfo = copy.contactInfo.map(item => ({ ...item, icon: { Mail, MapPin, Clock }[item.icon], href: item.icon === "Mail" ? "mailto:" + item.value : undefined }));
 
 export default function Contact() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -67,6 +39,9 @@ export default function Contact() {
               discuss, or want to walk an asset — reach a principal directly. That
               is not a closing pleasantry. We mean it literally.
             </p>
+            <a className="inline-block mt-6 py-2 font-sans text-sm text-brass underline underline-offset-4" href="#inquiry">
+              Go to contact form ↓
+            </a>
           </div>
         </div>
       </section>
@@ -117,7 +92,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="lg:col-span-3">
+            <div id="inquiry" tabIndex={-1} className="scroll-mt-24 lg:col-span-3">
               <ContactForm />
             </div>
           </div>

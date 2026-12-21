@@ -1,3 +1,4 @@
+import hero from "@/content/hero.json";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import heroAvif from "@/assets/907-main.jpg?w=768;1280;1920&format=avif&as=srcset";
@@ -107,16 +108,13 @@ export default function HeroSection() {
               </span>
             </div>
             <h1 className="font-serif text-paper text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
-              Most real estate firms separate ownership from operations.{" "}
-              <span className="italic text-brass-light">We refuse to.</span>
+              {hero.headline}{" "}
+              <span className="italic text-brass-light">{hero.emphasis}</span>
             </h1>
             <p className="mt-10 max-w-2xl font-serif text-lg md:text-xl leading-[1.65] text-paper/85">
-              A Boston-based firm organized around three disciplines &mdash;
-              Capital, Development, Management &mdash; held under one
-              accountable roof. Two principals.{" "}
-              <span className="text-paper">$82.75M deployed.</span>{" "}
-              <span className="text-paper">192 doors.</span> Personal capital
-              in every transaction.
+              {hero.intro}{" "}
+              <span className="text-paper">{hero.capital}</span>{" "}
+              <span className="text-paper">{hero.doors}</span> {hero.closing}
             </p>
             <div className="mt-12 flex flex-col sm:flex-row gap-4">
               <Link
@@ -124,7 +122,7 @@ export default function HeroSection() {
                 onClick={() => trackEvent("cta_click", { event_label: "hero_about" })}
                 className="group inline-flex items-center justify-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass-light/60 focus-visible:outline-none"
               >
-                Read the firm
+                {hero.aboutButton}
                 <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -132,7 +130,7 @@ export default function HeroSection() {
                 onClick={() => trackEvent("cta_click", { event_label: "hero_submit_property" })}
                 className="inline-flex items-center justify-center font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 border border-paper/40 text-paper hover:border-paper hover:bg-paper/10 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-brass-light/60 focus-visible:outline-none"
               >
-                Submit a property
+                {hero.submitButton}
               </Link>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { neon } from "@neondatabase/serverless";
 import { Resend } from "resend";
 import { z } from "zod";

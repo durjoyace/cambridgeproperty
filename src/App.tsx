@@ -1,23 +1,13 @@
 import { lazy } from "react";
 import { Navigate } from "react-router-dom";
-import type { RouteRecord } from "vite-react-ssg";
+import { useRoutes, type RouteObject } from "react-router-dom";
 import Layout from "./Layout";
 import Index from "./pages/Index";
 
-// Slugs are stable; hardcoded so the data modules (and their image imports)
-// stay out of the entry chunk. Keep in sync with src/lib/data/* and sitemap.xml.
-const INSIGHT_SLUGS = [
-  "what-makes-good-value-add-multifamily-deal-greater-boston",
-  "owner-operated-vs-third-party-management",
-  "cambridge-rental-market-2026",
-];
-const PORTFOLIO_SLUGS = ["907-main-hotel", "17-story-street"];
-
-export const routes: RouteRecord[] = [
+const routes: RouteObject[] = [
   {
     path: "/",
     element: <Layout />,
-    entry: "src/Layout.tsx",
     children: [
       { index: true, Component: Index },
       { path: "capital", Component: lazy(() => import("./pages/Capital")) },
@@ -32,21 +22,23 @@ export const routes: RouteRecord[] = [
       {
         path: "insights/:slug",
         Component: lazy(() => import("./pages/InsightPost")),
-        getStaticPaths: () => INSIGHT_SLUGS.map((s) => `insights/${s}`),
       },
       { path: "portfolio", Component: lazy(() => import("./pages/Portfolio")) },
       {
         path: "portfolio/:slug",
         Component: lazy(() => import("./pages/PropertyDetail")),
-        getStaticPaths: () => PORTFOLIO_SLUGS.map((s) => `portfolio/${s}`),
       },
       { path: "press", Component: lazy(() => import("./pages/Press")) },
       { path: "privacy", Component: lazy(() => import("./pages/Privacy")) },
       { path: "sell", element: <Navigate to="/sell-your-property" replace /> },
-      { path: "acquisitions", element: <Navigate to="/capital" replace /> },
+      { path: "acquisitions", element: <Navigate to="/sell-your-property" replace /> },
       // Prerendered to dist/404.html; Vercel serves it as the not-found fallback.
       { path: "404", Component: lazy(() => import("./pages/NotFound")) },
       { path: "*", Component: lazy(() => import("./pages/NotFound")) },
     ],
   },
 ];
+
+export default function App() {
+  return useRoutes(routes);
+}

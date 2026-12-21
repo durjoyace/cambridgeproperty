@@ -1,0 +1,29 @@
+{
+  "contactInfo": [
+    {
+      "icon": "Mail",
+      "label": "Firm",
+      "value": "contact@thaneandreeve.com"
+    },
+    {
+      "icon": "Mail",
+      "label": "Capital · acquisitions",
+      "value": "acquisitions@thaneandreeve.com"
+    },
+    {
+      "icon": "Mail",
+      "label": "Management · operations",
+      "value": "management@thaneandreeve.com"
+    },
+    {
+      "icon": "MapPin",
+      "label": "Based",
+      "value": "Boston, MA · Operating Boston–NYC corridor"
+    },
+    {
+      "icon": "Clock",
+      "label": "Response",
+      "value": "48 business hours · Mon–Fri"
+    }
+  ]
+}

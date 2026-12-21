@@ -1,7 +1,6 @@
+import { principals } from "@/content/About.json";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import patrickHeadshot from "@/assets/patrick-barrett.jpg?format=webp&as=url";
-import timPartnerPlate from "@/assets/tim-johnson-placeholder.svg";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 /**
@@ -44,13 +43,13 @@ export default function PrincipalsSection() {
 
           {/* Two-up principal grid */}
           <div className="grid md:grid-cols-2 gap-10 md:gap-14">
-            {/* Patrick — real portrait */}
-            <article data-reveal>
+            {principals.map((person, index) => (
+            <article key={person.name} data-reveal>
               <figure className="relative aspect-[4/5] overflow-hidden bg-ink/10 mb-6">
                 <img
-                  src={patrickHeadshot}
-                  alt="Patrick Barrett, Founder and Managing Partner of Thane & Reeve"
-                  className="w-full h-full object-cover object-top grayscale contrast-[1.05] brightness-[0.97]"
+                  src={person.image}
+                  alt={person.name}
+                  className={person.image.endsWith(".svg") ? "w-full h-full object-cover" : "w-full h-full object-cover object-top grayscale contrast-[1.05] brightness-[0.97]"}
                   loading="lazy"
                   width={800}
                   height={1000}
@@ -59,75 +58,19 @@ export default function PrincipalsSection() {
               <figcaption className="mb-6 flex items-baseline justify-between font-sans text-[11px] tracking-[0.22em] uppercase text-ink/65">
                 <span>Cambridge &middot; MMXXVI</span>
                 <span className="font-serif italic tracking-normal normal-case text-sm text-ink/65">
-                  Plate №&thinsp;01
+                  Plate №&thinsp;{String(index + 1).padStart(2, "0")}
                 </span>
               </figcaption>
-              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-brass mb-4">
-                Founder &amp; Managing Partner
-              </p>
+              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-brass mb-4">{person.homeRole}</p>
               <h3 className="font-serif text-3xl md:text-4xl text-ink tracking-tight leading-[1.05] mb-4">
-                Patrick Barrett
+                {person.name}
               </h3>
-              <p className="font-serif italic text-ink/65 text-sm md:text-base mb-6 leading-snug">
-                Cambridge zoning attorney &middot; developer &middot;
-                Investment Committee chair
-              </p>
+              <p className="font-serif italic text-ink/65 text-sm md:text-base mb-6 leading-snug">{person.homeCredential}</p>
               <div className="h-px w-12 bg-brass mb-6" />
-              <p className="font-serif text-base md:text-lg leading-[1.7] text-ink/85 mb-6">
-                Originated and developed the $45M, 67&#8209;key 907 Main
-                hotel through one of the most complex entitlement processes
-                in the country. Authored the Central Square Overlay zoning
-                amendments adopted by the Cambridge City Council in 2017.
-                Led 17 Story Street to unanimous approval before the
-                Cambridge Historical Commission.
-              </p>
-              <p className="font-serif italic text-base md:text-lg leading-[1.55] text-ink/85 border-l-[1.5px] border-brass pl-5">
-                The operating work is where real returns are made &mdash;
-                or lost.
-              </p>
+              <p className="font-serif text-base md:text-lg leading-[1.7] text-ink/85 mb-6">{person.homeSummary}</p>
+              <p className="font-serif italic text-base md:text-lg leading-[1.55] text-ink/85 border-l-[1.5px] border-brass pl-5">{person.quote}</p>
             </article>
-
-            {/* Tim — intentional partner plate */}
-            <article data-reveal>
-              <figure className="relative aspect-[4/5] overflow-hidden bg-paper border border-ink/15 mb-6">
-                <img
-                  src={timPartnerPlate}
-                  alt="Editorial partner plate for Timothy Johnson, Co-Founder and Partner of Thane & Reeve"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  width={600}
-                  height={800}
-                />
-              </figure>
-              <figcaption className="mb-6 flex items-baseline justify-between font-sans text-[11px] tracking-[0.22em] uppercase text-ink/65">
-                <span>Cambridge &middot; MMXXVI</span>
-                <span className="font-serif italic tracking-normal normal-case text-sm text-ink/65">
-                  Plate №&thinsp;02
-                </span>
-              </figcaption>
-              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-brass mb-4">
-                Co-Founder &amp; Partner &middot; CPM
-              </p>
-              <h3 className="font-serif text-3xl md:text-4xl text-ink tracking-tight leading-[1.05] mb-4">
-                Timothy Johnson
-              </h3>
-              <p className="font-serif italic text-ink/65 text-sm md:text-base mb-6 leading-snug">
-                Certified Property Manager &middot; named principal on
-                $37.75M institutional construction financing
-              </p>
-              <div className="h-px w-12 bg-brass mb-6" />
-              <p className="font-serif text-base md:text-lg leading-[1.7] text-ink/85 mb-6">
-                Runs Thane &amp; Reeve Management: asset strategy, property
-                operations, leasing, capital planning, and quarterly
-                investor reporting across the firm&rsquo;s portfolio. The
-                team that holds the asset at year seven is the team that
-                bought it at year one.
-              </p>
-              <p className="font-serif italic text-base md:text-lg leading-[1.55] text-ink/85 border-l-[1.5px] border-brass pl-5">
-                Most underperformance in real estate is operational, not
-                strategic.
-              </p>
-            </article>
+            ))}
           </div>
 
           {/* Footer rule */}

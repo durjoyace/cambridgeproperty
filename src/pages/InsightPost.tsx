@@ -1,3 +1,4 @@
+import Markdown from "react-markdown";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -65,7 +66,7 @@ export default function InsightPost() {
               <span className="font-sans text-xs">{post.author}</span>
               <span className="text-ink/25" aria-hidden>·</span>
               <time className="font-sans text-xs">
-                {new Date(post.date).toLocaleDateString("en-US", {
+                {new Date(post.date).toLocaleDateString("en-US", { timeZone: "UTC",
                   year: "numeric",
                   month: "long",
                   day: "numeric",
@@ -80,9 +81,9 @@ export default function InsightPost() {
 
           {/* Article body */}
           <div
-            className="prose-editorial"
-            dangerouslySetInnerHTML={{ __html: post.body }}
-          />
+            className="prose-editorial">
+            <Markdown skipHtml>{post.body}</Markdown>
+          </div>
         </div>
       </article>
 

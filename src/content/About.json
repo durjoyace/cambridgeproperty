@@ -1,0 +1,48 @@
+{
+  "principals": [
+    {
+      "name": "Patrick Barrett",
+      "role": "Founder & Managing Partner",
+      "credential": "Cambridge zoning attorney · developer · Investment Committee chair",
+      "image": "/uploads/patrick-barrett.webp",
+      "bio": "Patrick spent twenty years on the operating and development side of real estate before he spent a day structuring capital. That order matters. He originated and developed the $45 million, 67-key 907 Main hotel in Central Square through one of the most complex entitlement processes in the country, authored the Central Square Overlay zoning amendments adopted by the Cambridge City Council in 2017, and led the 17 Story Street preservation project to unanimous Historical Commission approval. Most real estate firms are organized around the deal — origination teams hunt, capital teams raise, and the property becomes someone else's problem after the closing dinner. Patrick's view, formed over twenty years of being the person who inherited those closing dinners, is that the operating work is where real returns are made or lost, and that a firm should be built in a way that keeps ownership and operations under one accountable roof.",
+      "focus": [
+        "Acquisitions & underwriting",
+        "Entitlement-led development",
+        "Investment committee & governance",
+        "LP correspondence"
+      ],
+      "schema": {
+        "name": "Patrick Barrett",
+        "jobTitle": "Founder & Managing Partner, Thane & Reeve",
+        "description": "Founder and Managing Partner of Thane & Reeve. Cambridge zoning attorney, developer of the $45M 907 Main hotel, and author of the Central Square Overlay zoning amendments. Leads the firm's investment activity across the Northeast."
+      },
+      "homeRole": "Founder & Managing Partner",
+      "homeCredential": "Cambridge zoning attorney · developer · Investment Committee chair",
+      "homeSummary": "Originated and developed the $45M, 67‑key 907 Main hotel through one of the most complex entitlement processes in the country. Authored the Central Square Overlay zoning amendments adopted by the Cambridge City Council in 2017. Led 17 Story Street to unanimous approval before the Cambridge Historical Commission.",
+      "quote": "The operating work is where real returns are made — or lost."
+    },
+    {
+      "name": "Timothy Johnson",
+      "role": "Co-Founder & Partner",
+      "credential": "Certified Property Manager · Named principal on $37.75M institutional financing",
+      "image": "/uploads/tim-johnson-placeholder.svg",
+      "bio": "Tim is a Certified Property Manager (CPM) and a named principal on the $37.75 million institutional construction financing behind 907 Main. He runs Thane & Reeve Management: asset management, property-level operations, leasing strategy, capital planning, and quarterly investor reporting across the firm's portfolio. The firm's view is straightforward: most underperformance in real estate is operational, not strategic. Holding the operating function in-house is how Thane & Reeve stays accountable to its own underwriting — the team that holds the asset at year seven is the team that bought it at year one.",
+      "focus": [
+        "Asset management & operations",
+        "Leasing strategy",
+        "Capital improvement execution",
+        "Quarterly LP reporting"
+      ],
+      "schema": {
+        "name": "Timothy Johnson",
+        "jobTitle": "Co-Founder & Partner, Thane & Reeve",
+        "description": "Co-Founder and Partner at Thane & Reeve. Certified Property Manager and named principal on $37.75M institutional financing. Runs asset management and property operations across the firm's Northeast portfolio."
+      },
+      "homeRole": "Co-Founder & Partner · CPM",
+      "homeCredential": "Certified Property Manager · named principal on $37.75M institutional construction financing",
+      "homeSummary": "Runs Thane & Reeve Management: asset strategy, property operations, leasing, capital planning, and quarterly investor reporting across the firm’s portfolio. The team that holds the asset at year seven is the team that bought it at year one.",
+      "quote": "Most underperformance in real estate is operational, not strategic."
+    }
+  ]
+}

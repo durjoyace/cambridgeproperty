@@ -51,6 +51,7 @@ export default function PropertyDetail() {
             location: property.location,
             assetType: property.assetType,
             units: property.units,
+            image: property.image,
             url: `/portfolio/${property.slug}`,
           }),
           breadcrumbSchema([
@@ -244,7 +245,7 @@ export default function PropertyDetail() {
                         {item.category}
                       </span>
                       <span className="font-sans text-[10px] text-ink/65">
-                        {item.source} · {new Date(item.date).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                        {item.source} · {new Date(item.date).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", year: "numeric" })}
                       </span>
                     </div>
                     <div className="font-serif text-base md:text-lg text-ink group-hover:text-brass transition-colors duration-300">

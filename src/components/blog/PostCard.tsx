@@ -36,7 +36,7 @@ export default function PostCard({ post }: Props) {
       <div className="p-7 md:p-8">
         <div className="flex items-center gap-4 mb-4 font-sans text-[10px] tracking-[0.2em] uppercase text-ink/65">
           <time>
-            {new Date(post.date).toLocaleDateString("en-US", {
+            {new Date(post.date).toLocaleDateString("en-US", { timeZone: "UTC",
               year: "numeric",
               month: "long",
               day: "numeric",

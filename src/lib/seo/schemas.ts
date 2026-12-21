@@ -1,3 +1,5 @@
+import { contactInfo } from "@/content/Contact.json";
+const firmEmail = contactInfo.find(item => item.icon === "Mail")?.value;
 const BASE_URL = "https://thaneandreeve.com";
 const FIRM_NAME = "Thane & Reeve";
 
@@ -17,7 +19,7 @@ export function organizationSchema() {
     image: `${BASE_URL}/og-image.png`,
     description:
       "Thane & Reeve is a Northeast real estate firm that acquires, develops, and manages institutional-quality property. Organized around the refusal to separate ownership from operations. Three divisions: Capital, Development, Management.",
-    email: "contact@thaneandreeve.com",
+    email: firmEmail,
     foundingDate: "2026",
     founder: [
       { "@type": "Person", name: "Patrick Barrett", jobTitle: "Founder & Managing Partner" },
@@ -31,7 +33,7 @@ export function organizationSchema() {
     },
     contactPoint: {
       "@type": "ContactPoint",
-      email: "contact@thaneandreeve.com",
+      email: firmEmail,
       contactType: "sales",
       areaServed: "US-Northeast",
       availableLanguage: "English",
@@ -61,7 +63,7 @@ export function localBusinessSchema() {
     url: BASE_URL,
     description:
       "Thane & Reeve — a Northeast real estate firm. Boston-based, operating across the Boston–NYC corridor. Acquisitions, development, and management under one accountable roof.",
-    email: "contact@thaneandreeve.com",
+    email: firmEmail,
     foundingDate: "2026",
     address: {
       "@type": "PostalAddress",
@@ -188,7 +190,7 @@ export function propertySchema(p: {
       : type === "ApartmentComplex"
         ? { numberOfAccommodationUnits: p.units }
         : {}),
-    ...(p.image?.startsWith("http") && { photo: p.image }),
+    ...(p.image && { photo: new URL(p.image, BASE_URL).href }),
     owner: { "@id": `${BASE_URL}/#organization` },
   };
 }
@@ -225,9 +227,7 @@ export function articleSchema(article: {
       logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` },
     },
     ...(article.image && {
-      image: article.image.startsWith("http")
-        ? article.image
-        : `${BASE_URL}/og-image.png`,
+      image: new URL(article.image, BASE_URL).href,
     }),
   };
 }
@@ -240,7 +240,7 @@ export function contactPointSchema() {
     url: BASE_URL,
     contactPoint: {
       "@type": "ContactPoint",
-      email: "contact@thaneandreeve.com",
+      email: firmEmail,
       contactType: "sales",
       areaServed: "Northeast United States",
       availableLanguage: "English",

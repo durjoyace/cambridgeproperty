@@ -1,0 +1,52 @@
+{
+  "portfolioItems": [
+    {
+      "slug": "907-main-hotel",
+      "label": "907 Main — The Lark Cambridge",
+      "location": "Central Square, Cambridge",
+      "units": "67 keys",
+      "description": "Ground-up boutique hotel developed through Cambridge's complex entitlement process. $37.75M institutional financing, designed by Gensler Boston, now operating as The Lark Cambridge.",
+      "tag": "Development",
+      "image": "/uploads/907-main.webp"
+    },
+    {
+      "slug": "17-story-street",
+      "label": "17 Story Street — Harriet Jacobs House",
+      "location": "Harvard Square, Cambridge",
+      "units": "50+ homes",
+      "description": "Historic preservation of a significant African American heritage site paired with new residential construction. Cambridge Historical Commission approved 7–0 after five years of community work.",
+      "tag": "Preservation + Development",
+      "image": "/uploads/17-story-street.webp"
+    },
+    {
+      "label": "Stabilized Portfolio",
+      "location": "Cambridge & Somerville",
+      "units": "75 doors",
+      "description": "Vertically-integrated ownership and operations across 63 residential units and 12 retail spaces — the operating base that Thane & Reeve Management runs in-house.",
+      "tag": "Held · Managed",
+      "image": "/uploads/building-2.webp"
+    }
+  ],
+  "trackRecord": [
+    {
+      "value": "$45M",
+      "label": "Capital developed",
+      "sub": "907 Main · ground-up boutique hotel"
+    },
+    {
+      "value": "$37.75M",
+      "label": "Institutional financing",
+      "sub": "Construction debt closed on principal balance sheet"
+    },
+    {
+      "value": "192",
+      "label": "Doors & keys, portfolio-wide",
+      "sub": "Across development, preservation & operations"
+    },
+    {
+      "value": "Boston · NYC",
+      "label": "Primary corridor",
+      "sub": "Northeast markets, twenty years operated"
+    }
+  ]
+}
