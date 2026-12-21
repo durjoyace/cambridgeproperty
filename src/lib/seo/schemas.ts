@@ -1,85 +1,53 @@
 import { contactInfo } from "@/content/Contact.json";
-const firmEmail = contactInfo.find(item => item.icon === "Mail")?.value;
-const BASE_URL = "https://thaneandreeve.com";
-const FIRM_NAME = "Thane & Reeve";
+import { principals } from "@/content/About.json";
+import { PAGE_META } from "@/content/search.json";
 
-export function organizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${BASE_URL}/#organization`,
-    additionalType: "RealEstateCompany",
-    name: FIRM_NAME,
-    legalName: "Thane & Reeve Holdings LLC",
-    url: BASE_URL,
-    logo: {
-      "@type": "ImageObject",
-      url: `${BASE_URL}/favicon.png`,
-    },
-    image: `${BASE_URL}/og-image.png`,
-    description:
-      "Thane & Reeve is a Northeast real estate firm that acquires, develops, and manages institutional-quality property. Organized around the refusal to separate ownership from operations. Three divisions: Capital, Development, Management.",
-    email: firmEmail,
-    foundingDate: "2026",
-    founder: [
-      { "@type": "Person", name: "Patrick Barrett", jobTitle: "Founder & Managing Partner" },
-      { "@type": "Person", name: "Timothy Johnson", jobTitle: "Co-Founder & Partner" },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Boston",
-      addressRegion: "MA",
-      addressCountry: "US",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: firmEmail,
-      contactType: "sales",
-      areaServed: "US-Northeast",
-      availableLanguage: "English",
-    },
-    areaServed: "Northeast United States",
-    slogan: "Land held. Land managed.",
-    knowsAbout: [
-      "Real Estate Acquisitions",
-      "Real Estate Syndications",
-      "Ground-Up Development",
-      "Mixed-Use Development",
-      "Multifamily Real Estate",
-      "Asset Management",
-      "Property Management",
-      "Entitlements & Zoning",
-    ],
-  };
+export const BASE_URL = "https://thaneandreeve.com";
+const FIRM_NAME = "Thane & Reeve";
+const firm = { "@id": BASE_URL + "/#organization" };
+const region = "Northeast United States";
+
+export function authorPath(name: string) {
+  if (name === FIRM_NAME) return "/";
+  const person = principals.find(p => p.name === name);
+  return person ? "/about/" + person.anchor : undefined;
 }
 
-export function localBusinessSchema() {
+function authorRef(name: string) {
+  const path = authorPath(name);
+  const url = path && BASE_URL + path;
+  return { "@type": "Person", "@id": url, name, url };
+}
+
+export function siteSchema() {
+  const addresses = contactInfo.filter(c => c.icon === "Mail");
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    additionalType: "RealEstateCompany",
-    name: FIRM_NAME,
-    legalName: "Thane & Reeve Holdings LLC",
-    url: BASE_URL,
-    description:
-      "Thane & Reeve — a Northeast real estate firm. Boston-based, operating across the Boston–NYC corridor. Acquisitions, development, and management under one accountable roof.",
-    email: firmEmail,
-    foundingDate: "2026",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Boston",
-      addressRegion: "MA",
-      addressCountry: "US",
-    },
-    areaServed: {
-      "@type": "GeoCircle",
-      geoMidpoint: {
-        "@type": "GeoCoordinates",
-        latitude: 42.3601,
-        longitude: -71.0589,
+    "@graph": [
+      {
+        ...firm,
+        "@type": "Organization",
+        name: FIRM_NAME,
+        legalName: "Thane & Reeve Holdings LLC",
+        url: BASE_URL + "/",
+        logo: { "@type": "ImageObject", url: BASE_URL + "/favicon.png" },
+        image: BASE_URL + "/og-image.png",
+        description: PAGE_META.home.description,
+        email: addresses[0]?.value,
+        founder: principals.filter(p => /founder/i.test(p.role)).map(p => authorRef(p.name)),
+        address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
+        contactPoint: addresses.map(c => ({
+          "@type": "ContactPoint", email: c.value, contactType: c.label,
+          areaServed: region, availableLanguage: "English",
+        })),
+        areaServed: region,
+        slogan: "Land held. Land managed.",
       },
-      geoRadius: "400000",
-    },
+      {
+        "@type": "WebSite", "@id": BASE_URL + "/#website",
+        url: BASE_URL + "/", name: FIRM_NAME, publisher: firm, inLanguage: "en-US",
+      },
+    ],
   };
 }
 
@@ -118,7 +86,8 @@ export function serviceSchema(name: string, description: string, url: string) {
     name,
     description,
     url: `${BASE_URL}${url}`,
-    provider: organizationSchema(),
+    provider: firm,
+    areaServed: region,
   };
 }
 
@@ -126,39 +95,23 @@ export function personSchema(person: {
   name: string;
   jobTitle: string;
   description: string;
-  url?: string;
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: person.name,
+    ...authorRef(person.name),
     jobTitle: person.jobTitle,
     description: person.description,
-    url: person.url || BASE_URL,
-    worksFor: {
-      "@type": "Organization",
-      name: FIRM_NAME,
-      url: BASE_URL,
-    },
-    knowsAbout: [
-      "Real Estate Acquisitions",
-      "Ground-Up Development",
-      "Asset Management",
-      "Property Operations",
-    ],
+    worksFor: firm,
   };
 }
 
-/**
- * Structured data for an owned/operated property, so answer engines can
- * describe the firm's assets as entities (name, type, location, scale).
- */
+// Project involvement alone does not establish ownership.
 export function propertySchema(p: {
   name: string;
   description: string;
   location: string; // "Cambridge, MA"
   assetType: string;
-  units: number;
+  units?: number;
   url: string;
   image?: string;
 }) {
@@ -191,7 +144,6 @@ export function propertySchema(p: {
         ? { numberOfAccommodationUnits: p.units }
         : {}),
     ...(p.image && { photo: new URL(p.image, BASE_URL).href }),
-    owner: { "@id": `${BASE_URL}/#organization` },
   };
 }
 
@@ -215,36 +167,13 @@ export function articleSchema(article: {
     inLanguage: "en-US",
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
-    author: {
-      "@type": "Person",
-      name: article.author,
-      worksFor: { "@id": `${BASE_URL}/#organization` },
-    },
-    publisher: {
-      "@type": "Organization",
-      name: FIRM_NAME,
-      url: BASE_URL,
-      logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` },
-    },
+    author: article.author === FIRM_NAME
+      ? { ...firm, "@type": "Organization", name: FIRM_NAME, url: BASE_URL + "/" }
+      : { ...authorRef(article.author), worksFor: firm },
+    publisher: firm,
     ...(article.image && {
       image: new URL(article.image, BASE_URL).href,
     }),
-  };
-}
-
-export function contactPointSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: FIRM_NAME,
-    url: BASE_URL,
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: firmEmail,
-      contactType: "sales",
-      areaServed: "Northeast United States",
-      availableLanguage: "English",
-    },
   };
 }
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 850 550">
+<title>Street study inspired by the 17 Story Street rendering</title>
+<defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path d="M1 0V4" stroke="#565044" stroke-width=".65"/>
+  </pattern>
+  <pattern id="clap" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 0H6" stroke="#827967" stroke-width=".85"/>
+  </pattern>
+  <pattern id="stone" width="5" height="35" patternUnits="userSpaceOnUse">
+    <path d="M0 0V35M0 0H5" stroke="#95866f" stroke-width=".38"/>
+  </pattern>
+  <pattern id="glass" width="110" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <path d="M6 0V120M16 0V120M72 0V120" stroke="#988770" stroke-width=".55"/>
+    <path d="M44 0V120" stroke="#a6957b" stroke-width="14" opacity=".18"/>
+  </pattern>
+  <g id="pane">
+    <path d="M0 0H57V70H0Z" fill="#f4efe4"/>
+    <path d="M0 0H57V5H6V70H0Z" fill="url(#hatch)"/>
+    <path d="M7 6H56V69H7Z" fill="url(#glass)"/>
+    <path d="M7 42H56M7 44H56M27 5V70M29 5V70M-4 70H61"/>
+  </g>
+  <g id="row">
+    <use xlink:href="#pane" x="213"/>
+    <use xlink:href="#pane" transform="translate(302) scale(1.32 1)"/>
+    <use xlink:href="#pane" transform="translate(410) scale(.43 1)"/>
+    <use xlink:href="#pane" transform="translate(507) scale(.51 1)"/>
+    <use xlink:href="#pane" transform="translate(565) scale(.96 1)"/>
+    <use xlink:href="#pane" transform="translate(679) scale(1.04 1)"/>
+    <use xlink:href="#pane" transform="translate(768) scale(1.2 1)"/>
+  </g>
+  <g id="sash">
+    <path d="M-4-3H38V73H-4Z" fill="#faf6ee"/>
+    <path d="M1 0H33V70H1Z" fill="url(#hatch)"/>
+    <path d="M3 2H31V68H3Z" fill="#e6dfd0"/>
+    <path d="M12 2V68M22 2V68M3 17H31M3 34H31M3 36H31M3 52H31M-7 71H41V75H-7Z"/>
+  </g>
+  <g id="column"><path fill="#f8f5eb" d="M0 0H34V6H30V11H26V185H30V192H33V196H1V192H5V185H8V11H5V6H0Z"/><path d="M2 6H32M7 11H27M11 11V185M22 11V185M5 185H29M2 192H31"/></g>
+  <g id="dormer"><path d="M0 0H50L47 5H44V64H6V5H2Z" fill="#f4efe4"/><path d="M2 5H48M8 8H42"/><use xlink:href="#sash" transform="translate(13 14) scale(.72 .63)"/></g>
+</defs>
+<rect width="850" height="550" fill="#f5f1e7"/>
+<g fill="none" stroke="#504b40" stroke-width="1.15" stroke-linejoin="round">
+  <path d="M145 483L153-10H850V480Z" fill="url(#stone)"/>
+  <path d="M146 478L154-10H200L180 490ZM454-10H493V470H462ZM631 0H666V490H631Z" fill="url(#hatch)"/>
+  <path d="M163 407V472L177 467V405ZM164 308V371L179 365V302ZM165 210V275L181 272V201ZM169 113V177L185 175V104Z" fill="#787467"/>
+  <g transform="skewY(.6)"><use xlink:href="#row" y="9"/><use xlink:href="#row" y="105"/></g>
+  <use xlink:href="#row" y="202"/><use xlink:href="#row" y="298"/><use xlink:href="#row" y="403"/>
+  <path d="M-8 102L86 112L137 204L139 431L87 498H-8Z" fill="url(#clap)"/>
+  <path d="M86 112L137 204L139 431L87 498Z" fill="url(#hatch)"/>
+  <path d="M-8 110L90 119L138 212M-8 129L86 138M0 391H86L140 372M0 398H84L140 377M83 118L85 485"/>
+  <use xlink:href="#sash" x="12" y="193"/><use xlink:href="#sash" x="12" y="287"/>
+  <path d="M-8 406H67V482H-8" fill="url(#hatch)"/>
+  <path d="M571 183V120H602V176M756 150V120H785V164M567 118H606V125H567ZM753 118H789V125H753Z" fill="url(#clap)"/>
+  <path d="M474 277L537 197L660 138L726 143L863 183V495H552V286Z" fill="#f7f3e9"/>
+  <path d="M474 277L537 197L660 138L726 143L863 183V275L552 264Z" fill="url(#hatch)"/>
+  <path d="M474 282L554 259L860 263V271L552 268L474 290ZM521 204L574 183L858 191L860 199L573 190L521 211Z" fill="#f8f4ea"/>
+  <path d="M483 289V457L570 489V267L861 271V488H570" fill="url(#clap)"/>
+  <path d="M484 287V458L570 490V267Z" fill="url(#hatch)"/>
+  <use xlink:href="#dormer" x="618" y="191"/><use xlink:href="#dormer" x="710" y="193"/>
+  <use xlink:href="#dormer" x="748" y="193"/><use xlink:href="#dormer" x="825" y="195"/>
+  <use xlink:href="#column" x="566" y="279"/><use xlink:href="#column" x="678" y="279"/><use xlink:href="#column" x="775" y="279"/>
+  <use xlink:href="#sash" x="625" y="297"/><use xlink:href="#sash" x="625" y="398"/>
+  <use xlink:href="#sash" x="829" y="297"/><use xlink:href="#sash" x="829" y="398"/>
+  <use xlink:href="#sash" transform="translate(731 308) scale(.8 .72)"/>
+  <path d="M717 476V380H773V476M722 476V386H767V476Z" fill="url(#hatch)"/>
+  <path d="M727 476V390H762V476Z" fill="#e1d9c9"/>
+  <path d="M745 390V476M727 405H762M722 476L729 509H805L773 476M725 482H778M726 489H785M727 496H793M728 502H799M568 477H722M773 477H850"/>
+  <path d="M179 498L405 468V453L178 477ZM188 478V505M209 476V502M236 472V498M274 469V491M316 463V486M365 457V480M179 503L406 471"/>
+  <path d="M0 534L850 508M0 544L850 517M0 548L850 521M35 533L163 459M158 531L265 488M650 515L606 483M778 511L733 483" stroke-width=".8"/>
+  <path stroke="#90703c" opacity=".62" stroke-width=".7" stroke-dasharray="12 4 2 4" d="M0 201H850M0 298H850M0 403H850M0 475H850M182 0V550M302 0V550M455 0V550M570 0V550M744 0V550"/>
+  <path stroke="#90703c" stroke-width=".8" d="M109 87V521M103 208L115 194M103 305L115 291M103 410L115 396M103 482L115 468M42 57H834M176 64L188 50M296 64L308 50M449 64L461 50M564 64L576 50M738 64L750 50"/>
+</g>
+</svg>

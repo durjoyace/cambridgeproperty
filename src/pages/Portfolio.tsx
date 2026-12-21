@@ -8,7 +8,6 @@ import { breadcrumbSchema, itemListSchema } from "@/lib/seo/schemas";
 import { caseStudies } from "@/lib/data/case-studies";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import building2 from "@/assets/building-2.jpg?format=webp&as=url";
-import { PageHeader } from "@/components/brand/PageHeader";
 
 const pipelineTeaser = copy.pipelineTeaser;
 
@@ -35,31 +34,13 @@ export default function Portfolio() {
       />
       <Breadcrumbs />
 
-      {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-20 bg-paper" ref={sectionRef}>
-        <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <PageHeader
-            label="Portfolio"
-            descriptor="Held, developed, and managed"
-          />
-
-          <div className="max-w-4xl">
-            <p className="font-serif italic text-base md:text-lg text-brass mb-6">
-              The work, written up
-            </p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
-              A curated list, not a funnel.
-            </h1>
-            <p className="font-serif text-lg md:text-xl leading-[1.7] text-ink/85 max-w-2xl">
-              Every asset below has been underwritten to the firm's standard and
-              held to justify its place. We would close any of them tomorrow.
-            </p>
-          </div>
-        </div>
+      <section className="frame inner-intro" ref={sectionRef}>
+        <h1 className="page-title">Portfolio</h1>
+        <p>Explore our work in Cambridge, from a hotel in Central Square to historic preservation in Harvard Square. <Link to="/case-studies" className="underline underline-offset-4">Read the case studies</Link>.</p>
       </section>
 
       {/* Properties */}
-      <section className="bg-paper-warm py-24 md:py-32">
+      <section className="pb-16">
         <div className="container mx-auto px-6 md:px-12">
           <div className="max-w-6xl mx-auto flex flex-col gap-14">
             {caseStudies.map((cs, i) => {
@@ -71,36 +52,22 @@ export default function Portfolio() {
                 >
                   <Link
                     to={`/portfolio/${cs.slug}`}
-                    className="relative h-72 lg:h-auto lg:min-h-[420px] overflow-hidden bg-paper-warm"
+                    className="relative h-52 sm:h-72 lg:h-auto lg:min-h-[420px] overflow-hidden bg-paper-warm"
                   >
                     <img
                       src={img}
-                      alt={cs.title}
+                      alt={cs.imageAlt || cs.title}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-[1.2s] ease-out"
                       loading="lazy"
                       width={800}
                       height={500}
                     />
-                    <span className="absolute top-5 left-5 font-sans text-[9px] tracking-[0.24em] uppercase text-ink bg-paper/90 backdrop-blur-sm px-3 py-1.5 border border-ink/15">
+                    <span className="absolute top-5 left-5 font-sans text-[13px] tracking-[0.07em] uppercase text-ink bg-paper/90 backdrop-blur-sm px-3 py-1.5 border border-ink/15">
                       {cs.assetType}
                     </span>
                   </Link>
 
-                  <div className="p-8 md:p-10 lg:p-12 flex flex-col justify-center">
-                    <div className="flex items-center gap-3 mb-5 flex-wrap">
-                      {cs.statusDetail && (
-                        <span className="font-sans text-[9px] tracking-[0.16em] uppercase text-brass border border-brass/30 px-3 py-1.5">
-                          {cs.statusDetail}
-                        </span>
-                      )}
-                      <span className="font-sans text-[9px] tracking-[0.24em] uppercase text-ink/65 border border-ink/15 px-3 py-1.5">
-                        {cs.status}
-                      </span>
-                      <span className="ml-auto font-serif italic text-brass text-lg">
-                        №&nbsp;{String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-
+                  <div className="p-5 md:p-10 lg:p-12 flex flex-col justify-center">
                     <h2 className="font-serif text-2xl md:text-3xl text-ink mb-2 tracking-tight leading-tight">
                       {cs.title}
                     </h2>
@@ -109,51 +76,27 @@ export default function Portfolio() {
                       {cs.neighborhood ? ` — ${cs.neighborhood}` : ""}
                     </p>
 
+                    <div className="flex items-center gap-3 mb-5 flex-wrap">
+                      {cs.statusDetail && (
+                        <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-brass border border-brass/30 px-3 py-1.5">
+                          {cs.statusDetail}
+                        </span>
+                      )}
+                      <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65 border border-ink/15 px-3 py-1.5">
+                        {cs.status}
+                      </span>
+                      <span className="ml-auto font-serif italic text-brass text-lg">
+                        №&nbsp;{String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
                     <p className="font-serif text-base md:text-lg text-ink/85 leading-[1.7] mb-8">
                       {cs.description}
                     </p>
 
-                    {cs.performanceSnapshot && (
-                      <div className="mb-8 bg-paper-warm p-5 border-l-2 border-brass">
-                        <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-brass mb-4">
-                          Performance snapshot
-                        </p>
-                        <div className="grid grid-cols-3 gap-4">
-                          {cs.performanceSnapshot.map((pm, j) => (
-                            <div key={j}>
-                              <div className="font-serif text-xl md:text-2xl text-ink mb-1">
-                                {pm.value}
-                              </div>
-                              <div className="font-sans text-[9px] tracking-[0.12em] uppercase text-ink/65 mb-0.5">
-                                {pm.label}
-                              </div>
-                              {pm.context && (
-                                <div className="font-sans text-[10px] text-ink/65 font-light">
-                                  {pm.context}
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="grid grid-cols-3 gap-4 pt-6 border-t border-ink/15 mb-8">
-                      {cs.metrics.map((m, j) => (
-                        <div key={j}>
-                          <div className="font-sans text-[9px] tracking-[0.22em] uppercase text-ink/65 mb-1.5">
-                            {m.label}
-                          </div>
-                          <div className="font-serif italic text-sm text-ink/85">
-                            {m.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
                     <Link
                       to={`/portfolio/${cs.slug}`}
-                      className="inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.22em] uppercase text-ink border-b border-ink/30 pb-1 self-start hover:border-brass hover:text-brass transition-colors duration-300"
+                      className="inline-flex items-center gap-2 font-sans text-[13px] tracking-[0.07em] uppercase text-ink border-b border-ink/30 pb-1 self-start hover:border-brass hover:text-brass transition-colors duration-300"
                     >
                       Read the case <ArrowUpRight size={13} />
                     </Link>
@@ -180,7 +123,7 @@ export default function Portfolio() {
             </div>
 
             <div className="border-t border-ink/20">
-              <div className="hidden sm:grid grid-cols-12 gap-4 py-4 border-b border-ink/15 font-sans text-[10px] tracking-[0.24em] uppercase text-ink/65">
+              <div className="hidden sm:grid grid-cols-12 gap-4 py-4 border-b border-ink/15 font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65">
                 <div className="col-span-1">№</div>
                 <div className="col-span-5">Opportunity</div>
                 <div className="col-span-3">Strategy</div>
@@ -189,14 +132,14 @@ export default function Portfolio() {
               {pipelineTeaser.map((p) => (
                 <div
                   key={p.label}
-                  className="grid grid-cols-2 sm:grid-cols-12 gap-4 py-6 border-b border-ink/10 items-center"
+                  className="grid grid-cols-1 sm:grid-cols-2 sm:grid-cols-12 gap-4 py-6 border-b border-ink/10 items-center"
                 >
                   <div className="hidden sm:block col-span-1 font-serif italic text-brass">{p.numeral}</div>
                   <div className="col-span-2 sm:col-span-5">
                     <div className="font-serif italic text-ink text-base md:text-lg">
                       {p.label}
                     </div>
-                    <div className="font-sans text-[10px] tracking-[0.2em] uppercase text-ink/65 mt-1">
+                    <div className="font-sans text-[13px] tracking-[0.07em] uppercase text-ink/65 mt-1">
                       {p.market}
                     </div>
                   </div>
@@ -204,7 +147,7 @@ export default function Portfolio() {
                     {p.strategy}
                   </div>
                   <div className="sm:col-span-3 text-right">
-                    <span className="font-sans text-[10px] tracking-[0.22em] uppercase text-brass border border-brass/40 px-3 py-1.5">
+                    <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-brass border border-brass/40 px-3 py-1.5">
                       {p.status}
                     </span>
                   </div>
@@ -226,7 +169,7 @@ export default function Portfolio() {
           </p>
           <Link
             to="/sell-your-property"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
           >
             Submit a property <ArrowRight size={13} />
           </Link>

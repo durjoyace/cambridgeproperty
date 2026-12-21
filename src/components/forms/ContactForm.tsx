@@ -56,7 +56,7 @@ export default function ContactForm() {
     } text-ink font-sans text-base px-0 py-3 focus:outline-none transition-colors duration-300 placeholder:text-ink/60 w-full`;
 
   const labelCls =
-    "font-sans text-[11px] tracking-[0.2em] uppercase text-ink/70 block mb-2";
+    "font-sans text-[13px] tracking-[0.07em] uppercase text-ink/70 block mb-2";
 
   if (status === "success") {
     return (
@@ -89,7 +89,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300"
+            className="font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300"
           >
             Try again
           </button>
@@ -100,7 +100,7 @@ export default function ContactForm() {
 
   return (
     <div className="bg-paper border border-ink/10">
-      <div className="p-8 md:p-10">
+      <div className="p-4 sm:p-8 md:p-10">
         <h2 className="font-serif text-2xl text-ink mb-8 tracking-tight">
           Write a note.
         </h2>
@@ -182,7 +182,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none self-start"
+            className="font-sans text-[13px] tracking-[0.07em] uppercase px-3 sm:px-10 py-4 bg-ink text-paper hover:bg-brass transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none self-start"
           >
             <Send size={13} />
             {status === "loading" ? "Sending…" : "Send"}

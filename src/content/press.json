@@ -5,7 +5,7 @@
       "source": "Boston Real Estate Times",
       "date": "2020-09-23",
       "url": "https://bostonrealestatetimes.com/nauset-completes-907-main-boutique-hotel-in-central-square/",
-      "excerpt": "Patrick Barrett developed a 67-key boutique luxury hotel in Cambridge's Central Square — a $45 million project designed by Gensler Boston with LEED-certifiable standards. \"This is my love letter to Central Square.\"",
+      "excerpt": "The 67-room hotel opened in Central Square after restoration of the historic façade and construction of an addition.",
       "category": "Development"
     },
     {
@@ -13,7 +13,7 @@
       "source": "Newswire",
       "date": "2019-06-18",
       "url": "https://www.newswire.com/news/genx-capital-cscref-close-37-75mm-with-ny-hedge-fund-for-cambridge-20926774",
-      "excerpt": "Patrick Barrett III and Timothy Johnson secured $37.75 million in construction financing for the 907 Main Hotel — a 42,000 sq ft, 67-room boutique hotel near MIT in Cambridge's Central Square.",
+      "excerpt": "The financing team announced a $37.75 million construction loan for the Cambridge hotel, identifying Patrick Barrett and Timothy Johnson as development partners.",
       "category": "Finance"
     },
     {
@@ -77,16 +77,20 @@
     {
       "year": "2016–2020",
       "title": "907 Main Street Hotel — $45M Development",
-      "description": "Barrett develops a 67-key boutique luxury hotel in Central Square — $45M total development, $37.75M institutional financing from a NY hedge fund, designed by Gensler Boston with LEED-certifiable standards. The Central Square Advisory Committee \"enthusiastically supports the proposed project.\" CDD approved, noting it \"meets the overall goals of the Central Square Action Plan.\" Included commitment to hire 20% of employees from the Port neighborhood.",
+      "description": "In 2019, the financing team announced a $37.75 million construction loan for the $45 million hotel project. The loan funded part of the budget. Patrick Barrett and Timothy Johnson were partners in the development. Boyes-Watson was the architect of record and Gensler Boston designed the interiors. The hotel opened in September 2020. Lark lists it as Lark Hotels 907 Main.",
       "approval": "CSAC: Enthusiastic support. CDD: Approved.",
       "sources": [
         {
-          "label": "Boston Real Estate Times",
-          "url": "https://bostonrealestatetimes.com/nauset-completes-907-main-boutique-hotel-in-central-square/"
+          "label": "GenX Capital Partners · 2019 project budget and financing",
+          "url": "https://www.prnewswire.com/news-releases/genx-capital-cscref-close-37-75mm-with-ny-hedge-fund-for-cambridge-hotel-development-300870847.html"
         },
         {
-          "label": "Newswire — $37.75M Financing",
-          "url": "https://www.newswire.com/news/genx-capital-cscref-close-37-75mm-with-ny-hedge-fund-for-cambridge-20926774"
+          "label": "The Real Reporter · September 2020 opening and restoration",
+          "url": "https://therealreporter.com/briefs/907_main_boutique_hotel_in_central_square_completed_via_opens_after_ribbon"
+        },
+        {
+          "label": "Banker & Tradesman · architecture and interior design",
+          "url": "https://bankerandtradesman.com/after-historic-renovation-cambridge-hotel-weathers-covid-storm/"
         },
         {
           "label": "CSAC Report — March 2016",
@@ -163,18 +167,30 @@
     },
     {
       "year": "2022",
-      "title": "75-Door Portfolio Stabilization",
-      "description": "Patrick and Tim's portfolio reaches full stabilization across 75 doors — 63 residential and 12 retail — with 100% owner-operated management on AppFolio. This portfolio is now held under Thane & Reeve Management."
+      "title": "Cambridge and Somerville property management",
+      "description": "The principals’ management portfolio includes 63 homes and 12 retail spaces. The team uses AppFolio for rent collection and maintenance requests."
     },
     {
       "year": "2025",
       "title": "17 Story Street — Harriet Jacobs House Preservation",
-      "description": "Barrett represents a project to preserve the historic Harriet Jacobs House (an African American heritage site where Jacobs operated boarding houses for Harvard faculty after publishing her autobiography) while constructing a hotel and residential building providing at least 50 new homes, 10 affordable. Barrett described \"over five years of work with the city, the Legacy Committee, and various Cambridge people.\" Supported by the Jacobs Legacy Committee, Harvard Square Business Association, and multiple city councillors. Architect: Cambridge Seven.",
+      "description": "Patrick Barrett represented the applicants proposing to restore the Harriet Jacobs House and add hotel and residential space in Harvard Square. The 2025 preservation vote and later zoning proceedings addressed separate questions.",
       "approval": "CHC: Approved in principle, 7-0 unanimous.",
       "sources": [
         {
-          "label": "CHC Minutes — September 4, 2025",
-          "url": "https://www.cambridgema.gov/historic/Publications/detail.aspx?path=/sitecore/content/home/historic/Publications/Minutes/CHC/2025/september4"
+          "label": "Cambridge Historical Commission · preservation proposal and drawings",
+          "url": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case5326_app.pdf"
+        },
+        {
+          "label": "Cambridge Historical Commission · September 2025 vote, page 5",
+          "url": "https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/chc/2025/september4.pdf#page=5"
+        },
+        {
+          "label": "Cambridge Board of Zoning Appeal · September 2026 testimony, pages 21 and 75",
+          "url": "https://www.cambridgema.gov/~/media/files/inspectionalservicesdepartment/bza/2026transcrips/092426.pdf#page=21"
+        },
+        {
+          "label": "Massachusetts Record · November 2026 zoning hearing report",
+          "url": "https://massachusettsrecord.org/cambridge/meetings/2026-11-19-board-approves-harvard-square-hotel-variance-preserving-harriet-jacobs-house-plu-ee6bbb07-26d6-400a-851f-e3dbe93847de"
         },
         {
           "label": "Harvard Crimson — Harriet Jacobs Legacy",

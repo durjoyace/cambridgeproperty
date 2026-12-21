@@ -45,7 +45,7 @@ export default function NewsletterCapture() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <label
         htmlFor={emailId}
-        className="font-sans text-[10px] tracking-[0.24em] uppercase text-paper/55"
+        className="font-sans text-[13px] tracking-[0.07em] uppercase text-paper/75"
       >
         Investor updates — to your inbox
       </label>
@@ -58,7 +58,7 @@ export default function NewsletterCapture() {
           placeholder="you@firm.com"
           required
           aria-label="Email address for investor updates"
-          className="flex-1 bg-transparent border-b border-paper/30 px-1 py-3 font-sans text-sm text-paper placeholder:text-paper/35 focus:border-brass-light focus:outline-none transition-colors duration-300"
+          className="flex-1 min-w-0 bg-transparent border-b border-paper/30 px-1 py-3 font-sans text-sm text-paper placeholder:text-paper/70 focus:border-brass-light focus:outline-none transition-colors duration-300"
         />
         <button
           type="submit"

@@ -5,11 +5,24 @@ import Footer from "@/components/Footer";
 import { GrainOverlay } from "@/components/brand/GrainOverlay";
 
 export default function PageLayout({ children }: { children: React.ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const jump = () => {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView({ behavior: "instant" });
+      return !!target;
+    };
+    if (jump()) return;
+    // A lazy route may still be loading.
+    const observer = new MutationObserver(() => { if (jump()) observer.disconnect(); });
+    observer.observe(document.getElementById("main-content")!, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [pathname, hash]);
 
   return (
     <div className="min-h-screen bg-background">

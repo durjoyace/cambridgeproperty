@@ -2,51 +2,59 @@
   "portfolioItems": [
     {
       "slug": "907-main-hotel",
-      "label": "907 Main — The Lark Cambridge",
+      "label": "907 Main — Central Square Hotel",
       "location": "Central Square, Cambridge",
-      "units": "67 keys",
-      "description": "Ground-up boutique hotel developed through Cambridge's complex entitlement process. $37.75M institutional financing, designed by Gensler Boston, now operating as The Lark Cambridge.",
+      "units": "67 rooms",
+      "description": "Patrick Barrett led the Central Square hotel project. He and Timothy Johnson worked together on financing for the restoration and addition.",
       "tag": "Development",
-      "image": "/uploads/907-main.webp"
+      "image": "/uploads/907-main.webp",
+      "figures": [
+        {
+          "value": "$45M",
+          "label": "Project budget"
+        },
+        {
+          "value": "$37.75M",
+          "label": "Construction financing"
+        }
+      ]
     },
     {
       "slug": "17-story-street",
       "label": "17 Story Street — Harriet Jacobs House",
       "location": "Harvard Square, Cambridge",
-      "units": "50+ homes",
-      "description": "Historic preservation of a significant African American heritage site paired with new residential construction. Cambridge Historical Commission approved 7–0 after five years of community work.",
-      "tag": "Preservation + Development",
-      "image": "/uploads/17-story-street.webp"
+      "units": "In planning",
+      "description": "Harriet Jacobs ran a boarding house here. The proposal would restore the house and add a hotel and homes in Harvard Square.",
+      "tag": "Historic preservation",
+      "image": "/uploads/17-story-street.webp",
+      "figures": [
+        {
+          "value": "7–0",
+          "label": "Preservation vote in principle"
+        },
+        {
+          "value": "5 years",
+          "label": "Preservation planning"
+        }
+      ]
     },
     {
-      "label": "Stabilized Portfolio",
-      "location": "Cambridge & Somerville",
-      "units": "75 doors",
-      "description": "Vertically-integrated ownership and operations across 63 residential units and 12 retail spaces — the operating base that Thane & Reeve Management runs in-house.",
-      "tag": "Held · Managed",
-      "image": "/uploads/building-2.webp"
-    }
-  ],
-  "trackRecord": [
-    {
-      "value": "$45M",
-      "label": "Capital developed",
-      "sub": "907 Main · ground-up boutique hotel"
-    },
-    {
-      "value": "$37.75M",
-      "label": "Institutional financing",
-      "sub": "Construction debt closed on principal balance sheet"
-    },
-    {
-      "value": "192",
-      "label": "Doors & keys, portfolio-wide",
-      "sub": "Across development, preservation & operations"
-    },
-    {
-      "value": "Boston · NYC",
-      "label": "Primary corridor",
-      "sub": "Northeast markets, twenty years operated"
+      "label": "Cambridge & Somerville",
+      "location": "Massachusetts",
+      "units": "75 spaces",
+      "description": "Timothy Johnson’s team manages leases, repairs and renovations for homes and shops in both cities.",
+      "tag": "Property management",
+      "image": "/uploads/building-2.webp",
+      "figures": [
+        {
+          "value": "63",
+          "label": "Homes"
+        },
+        {
+          "value": "12",
+          "label": "Retail spaces"
+        }
+      ]
     }
   ]
 }

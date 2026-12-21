@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface FAQ {
@@ -37,22 +32,17 @@ export default function FAQSection({
             </h2>
           </div>
           <div data-reveal>
-            <Accordion type="single" collapsible className="space-y-0 border-t border-ink/15">
-              {faqs.map((faq, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`faq-${i}`}
-                  className="border-b border-ink/15 px-0"
-                >
-                  <AccordionTrigger className="font-serif text-lg md:text-xl text-ink font-normal py-6 hover:text-brass hover:no-underline text-left">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="font-sans text-base text-ink/75 font-light leading-[1.8] pb-6 pr-8">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+            <div className="border-t border-ink/15">
+              {faqs.map(({ question, answer }) => (
+                <details key={question} name="questions" className="group border-b border-ink/15">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-6 font-serif text-lg md:text-xl text-ink font-normal hover:text-brass [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <ChevronDown aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="font-sans text-base text-ink/75 font-light leading-[1.8] pb-6 pr-8">{answer}</p>
+                </details>
               ))}
-            </Accordion>
+            </div>
           </div>
         </div>
       </div>

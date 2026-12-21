@@ -18,4 +18,14 @@ assert.throws(()=>validate({featured}),/Unknown homepage property/)
 const properties=copy('properties')
 properties.caseStudies.push({...properties.caseStudies[0],slug:'example-project'})
 assert(validate({properties}).includes('/portfolio/example-project'))
+const About=copy('About')
+About.principals[1].anchor=About.principals[0].anchor
+assert.throws(()=>validate({About}),/Duplicate profile link/)
+const dated=copy('insights')
+dated.blogPosts[0].modified='2001-01-01'
+assert.throws(()=>validate({insights:dated}),/Update precedes publication/)
+const profile=copy('About')
+assert(validate({About:profile}).includes('/about/'+profile.principals[0].anchor))
+profile.principals[0].projects=['unlisted']
+assert.throws(()=>validate({About:profile}),/Unknown principal project/)
 console.log('Content checks passed')

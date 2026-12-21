@@ -1,3 +1,4 @@
+import { BASE_URL, siteSchema } from "@/lib/seo/schemas";
 import { Helmet as Head } from "react-helmet-async";
 
 interface SEOHeadProps {
@@ -17,7 +18,7 @@ interface SEOHeadProps {
   noindex?: boolean;
 }
 
-const BASE_URL = "https://thaneandreeve.com";
+declare const __SOCIAL_SIZES__: Record<string, [number, number]>;
 const SITE_NAME = "Thane & Reeve";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 const DEFAULT_IMAGE_ALT =
@@ -27,20 +28,23 @@ export default function SEOHead({
   title,
   description,
   canonical,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage: photo,
   ogType = "website",
   schema,
   publishedTime,
   modifiedTime,
   author,
-  imageAlt = DEFAULT_IMAGE_ALT,
+  imageAlt: alt,
   noindex = false,
 }: SEOHeadProps) {
   const fullTitle = title.includes("Thane") ? title : `${title} | ${SITE_NAME}`;
+  const ogImage = photo ? new URL(photo, BASE_URL).href : DEFAULT_OG_IMAGE;
+  const imageAlt = photo ? alt || title : DEFAULT_IMAGE_ALT;
+  const size = __SOCIAL_SIZES__[photo || "/og-image.png"];
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : undefined;
   const isArticle = ogType === "article";
 
-  const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  const schemas = [siteSchema(), ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 
   return (
     <Head>
@@ -63,8 +67,8 @@ export default function SEOHead({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      {size && <meta property="og:image:width" content={String(size[0])} />}
+      {size && <meta property="og:image:height" content={String(size[1])} />}
       <meta property="og:image:alt" content={imageAlt} />
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 

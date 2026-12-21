@@ -1,58 +1,58 @@
 {
   "PAGE_META": {
     "home": {
-      "title": "Thane & Reeve — Real Property · Northeast",
-      "description": "Thane & Reeve is a Boston real estate firm that acquires, develops and manages properties across the Northeast.",
+      "title": "Boston Real Estate Development & Management | Thane & Reeve",
+      "description": "Thane & Reeve is a Boston real estate firm led by Patrick Barrett and Timothy Johnson. We acquire, develop and manage properties across the Northeast.",
       "canonical": "/"
     },
     "capital": {
-      "title": "Thane & Reeve Capital — Acquisitions & Syndications",
-      "description": "Explore how Thane & Reeve sources and structures real estate investments with family offices and institutional partners, one deal at a time.",
+      "title": "Northeast Real Estate Acquisitions & Financing | Thane & Reeve",
+      "description": "How Boston-based Thane & Reeve evaluates properties and invests alongside private and institutional partners on a deal-by-deal basis.",
       "canonical": "/capital"
     },
     "development": {
-      "title": "Thane & Reeve Development — Ground-Up & Entitlement-First",
-      "description": "Explore Thane & Reeve’s approach to permitting, ground-up development and adaptive reuse across the Northeast.",
+      "title": "Cambridge Real Estate Development & Preservation | Thane & Reeve",
+      "description": "Explore Thane & Reeve’s work in Cambridge, from zoning approvals and historic preservation to hotel and residential development.",
       "canonical": "/development"
     },
     "management": {
-      "title": "Thane & Reeve Management — Asset & Property Operations",
-      "description": "Thane & Reeve manages leasing, property operations, capital projects and investor reporting for its Northeast real estate portfolio.",
+      "title": "Property Management in Cambridge & Somerville | Thane & Reeve",
+      "description": "Timothy Johnson leads leasing, maintenance, capital planning and investor reporting for homes and retail spaces in Cambridge and Somerville, MA.",
       "canonical": "/management"
     },
     "caseStudies": {
-      "title": "Case Studies — Thane & Reeve",
-      "description": "Explore the financing, approvals and operating decisions behind Thane & Reeve’s Cambridge hotel and residential projects.",
+      "title": "Cambridge Real Estate Development Case Studies | Thane & Reeve",
+      "description": "See how Patrick Barrett and Timothy Johnson approached hotel financing in Central Square and historic preservation in Harvard Square.",
       "canonical": "/case-studies"
     },
     "sellYourProperty": {
-      "title": "Direct Acquisition — Submit a Property | Thane & Reeve",
-      "description": "Submit a Northeast property directly to Thane & Reeve. A principal reviews each opportunity and responds within 48 business hours.",
+      "title": "Submit a Northeast Property for Review | Thane & Reeve",
+      "description": "Submit a Northeast property directly to Thane & Reeve. Patrick Barrett or Timothy Johnson reviews each submission and responds within 48 business hours.",
       "canonical": "/sell-your-property"
     },
     "partners": {
-      "title": "Vendor Network — Thane & Reeve",
+      "title": "Greater Boston Contractor & Vendor Network | Thane & Reeve",
       "description": "Join Thane & Reeve’s network of contractors, tradespeople and professional advisers serving properties across the Northeast.",
       "canonical": "/partners"
     },
     "about": {
-      "title": "About Thane & Reeve — Land held. Land managed.",
-      "description": "Meet Patrick Barrett and Timothy Johnson, the principals behind Thane & Reeve’s Boston real estate development and management business.",
+      "title": "Patrick Barrett & Timothy Johnson | Thane & Reeve",
+      "description": "Meet the Boston real estate principals behind Thane & Reeve and explore their experience in Cambridge development, acquisitions and property management.",
       "canonical": "/about"
     },
     "contact": {
-      "title": "Contact — Thane & Reeve",
-      "description": "Reach Thane & Reeve directly. Boston-based Northeast real estate firm. Patrick Barrett, Founder & Managing Partner. Timothy Johnson, Co-Founder & Partner.",
+      "title": "Contact the Boston Real Estate Team | Thane & Reeve",
+      "description": "Contact Thane & Reeve in Boston for acquisitions, property management and investment inquiries across the Northeast.",
       "canonical": "/contact"
     },
     "portfolio": {
-      "title": "Portfolio — Thane & Reeve",
-      "description": "The property Thane & Reeve owns and operates across the Northeast. A curated list, not a funnel — every asset has to justify its place.",
+      "title": "Cambridge Real Estate Projects | Thane & Reeve",
+      "description": "Explore 907 Main in Central Square and the proposed restoration of the Harriet Jacobs House at 17 Story Street in Harvard Square, Cambridge.",
       "canonical": "/portfolio"
     },
     "insights": {
-      "title": "LP Letters & Insights — Thane & Reeve",
-      "description": "Read Thane & Reeve’s investor letters and field notes on Greater Boston acquisitions, rental markets and property management.",
+      "title": "Greater Boston Real Estate Insights | Thane & Reeve",
+      "description": "Explore Cambridge building records and rents, Somerville maintenance and Greater Boston apartment sales with guides for owners and buyers.",
       "canonical": "/insights"
     }
   }

@@ -35,7 +35,7 @@ export default function SubmitSection() {
                   "Direct conversation with a principal",
                   "Confidential and encrypted in transit",
                   "No obligation — deal-by-deal only",
-                  "48-hour response, yes or no",
+                  "Response within 48 business hours",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <CheckCircle size={14} className="text-brass shrink-0" />

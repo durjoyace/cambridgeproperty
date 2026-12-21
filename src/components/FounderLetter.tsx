@@ -2,7 +2,7 @@ import { letter } from "@/content/hero.json";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 /**
- * A long-copy founder's letter. Single justified column, body Fraunces,
+ * A long-copy founder's letter. Single column, body Fraunces,
  * brass signature plate. The Ogilvy long-copy ad as a website section —
  * an LP can read it start to finish and walk away with a position.
  *
@@ -15,7 +15,7 @@ export default function FounderLetter() {
   const sectionRef = useScrollReveal<HTMLElement>();
 
   return (
-    <section
+    <section id="letter"
       ref={sectionRef}
       className="relative bg-paper py-20 md:py-28 overflow-hidden"
       aria-label="A note from the founder"
@@ -36,14 +36,13 @@ export default function FounderLetter() {
           {/* Long-form body — single justified column */}
           <article
             className="font-serif text-lg md:text-xl leading-[1.75] text-ink/85 [&>p]:mb-7 [&>p:last-of-type]:mb-0"
-            style={{ textAlign: "justify", hyphens: "auto" }}
             data-reveal
           >
             <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[2.6em] first-letter:leading-[0.85] first-letter:text-ink">
               {letter.opening}
             </p>
             <p>
-              {letter.observation}{" "}
+              {letter.observation} {letter.excerpt}{" "}
               <em className="text-brass font-serif italic">{letter.emphasis}</em>
             </p>
             <p>{letter.project}</p>

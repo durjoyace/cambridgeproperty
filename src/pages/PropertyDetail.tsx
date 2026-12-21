@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, MapPin, TrendingUp, ExternalLink } from "lucide-react";
+import StreetStudy, { studySource } from "@/components/StreetStudy";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import SEOHead from "@/components/seo/SEOHead";
 import { breadcrumbSchema, propertySchema } from "@/lib/seo/schemas";
@@ -10,9 +11,9 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 /** Sans tracked-caps brass eyebrow — the consistent section marker. */
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-sans text-[10px] tracking-[0.28em] uppercase text-brass mb-8">
+    <h2 className="font-sans text-[13px] tracking-[0.1em] uppercase text-brass mb-8">
       {children}
-    </p>
+    </h2>
   );
 }
 
@@ -26,6 +27,7 @@ export default function PropertyDetail() {
   }
 
   const otherProperties = caseStudies.filter((cs) => cs.slug !== property.slug);
+  const [address, name] = property.title.split(" — ");
   const displayMetrics = property.detailMetrics || property.metrics;
 
   // Match press coverage to this property by keyword
@@ -43,6 +45,8 @@ export default function PropertyDetail() {
       <SEOHead
         title={`${property.title} — ${property.location}`}
         description={property.description}
+        ogImage={property.image}
+        imageAlt={property.imageAlt}
         canonical={`/portfolio/${property.slug}`}
         schema={[
           propertySchema({
@@ -63,60 +67,22 @@ export default function PropertyDetail() {
       />
       <Breadcrumbs />
 
-      {/* Hero image */}
-      {property.image && (
-        <div className="relative h-72 md:h-96 lg:h-[28rem] overflow-hidden bg-paper-warm">
-          <img
-            src={property.image}
-            alt={property.title}
-            className="w-full h-full object-cover"
-            width={1200}
-            height={600}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/30 to-transparent" />
+      <section ref={sectionRef} className="frame case-intro">
+        <div>
+          <Link to="/portfolio" className="text-action mb-8"><ArrowLeft size={16}/> All projects</Link>
+          <p className="kicker">{property.strategy}</p>
+          <h1 className="page-title">{address}{name && <em>{name}</em>}</h1>
+          <p className="place flex items-center gap-2">
+            <MapPin size={16} aria-hidden/>
+            {[property.neighborhood,property.location].filter(Boolean).join(", ")}
+          </p>
+          <p className="description">{property.description}</p>
+          <p className="text-sm font-medium">{property.assetType} · {property.status}</p>
+          {property.statusDetail && <p className="text-sm mt-1">{property.statusDetail}</p>}
         </div>
-      )}
-
-      {/* Hero */}
-      <section className={`${property.image ? "pt-10 md:pt-12" : "pt-8"} pb-16 md:pb-20 bg-paper`} ref={sectionRef}>
-        <div className="container mx-auto px-6 md:px-12 max-w-6xl" data-reveal>
-          {/* Back link */}
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-ink/65 hover:text-brass transition-colors duration-300 mb-10 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
-          >
-            <ArrowLeft size={12} /> All projects
-          </Link>
-
-          <Kicker>{property.strategy}</Kicker>
-
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-end">
-            <div>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-ink leading-[1.1] tracking-tight mb-4">
-                {property.title}
-              </h1>
-              <div className="flex items-center gap-2 text-ink/60">
-                <MapPin size={14} className="text-brass" />
-                <span className="font-sans text-sm font-light">
-                  {property.location} {property.neighborhood ? `— ${property.neighborhood}` : ""}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <span className="font-sans text-[9px] tracking-[0.24em] uppercase text-brass border border-brass/30 px-3 py-1.5">
-                {property.assetType}
-              </span>
-              {property.statusDetail && (
-                <span className="font-sans text-[9px] tracking-[0.16em] uppercase text-brass border border-brass/30 bg-brass/5 px-3 py-1.5">
-                  {property.statusDetail}
-                </span>
-              )}
-              <span className="font-sans text-[9px] tracking-[0.24em] uppercase text-ink/65 border border-ink/15 px-3 py-1.5">
-                {property.status}
-              </span>
-            </div>
-          </div>
-        </div>
+        {property.image && (property.slug === "17-story-street" && property.image === studySource
+          ? <StreetStudy src={property.image}/>
+          : <img src={property.image} alt={property.imageAlt || property.title} className="w-full" />)}
       </section>
 
       {/* Metrics ribbon */}
@@ -124,8 +90,8 @@ export default function PropertyDetail() {
         <div className="container mx-auto px-6 md:px-12 max-w-6xl">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-ink/10 border border-ink/10">
             {displayMetrics.map((m, i) => (
-              <div key={i} className="bg-paper p-6 md:p-8 flex flex-col items-center text-center">
-                <div className="font-sans text-[9px] tracking-[0.2em] uppercase text-brass mb-2">{m.label}</div>
+              <div key={i} className="bg-paper p-4 md:p-6 flex flex-col items-center text-center [overflow-wrap:anywhere]">
+                <div className="font-sans text-[13px] font-medium text-brass mb-2">{m.label}</div>
                 <div className="font-serif italic text-sm text-ink/85">{m.value}</div>
               </div>
             ))}
@@ -139,13 +105,13 @@ export default function PropertyDetail() {
           <div className="container mx-auto px-6 md:px-12 max-w-3xl">
             <div className="flex items-center gap-3 mb-8">
               <TrendingUp size={14} className="text-brass" />
-              <span className="font-sans text-[10px] tracking-[0.28em] uppercase text-brass">Performance snapshot</span>
+              <span className="font-sans text-[13px] tracking-[0.1em] uppercase text-brass">Performance snapshot</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/10 border border-ink/10">
               {property.performanceSnapshot.map((pm, i) => (
                 <div key={i} className="bg-paper-warm p-8 flex flex-col items-center text-center">
                   <div className="font-serif text-3xl md:text-4xl text-ink mb-2 tracking-tight">{pm.value}</div>
-                  <div className="font-sans text-[10px] tracking-[0.15em] uppercase text-ink/70 mb-1">{pm.label}</div>
+                  <div className="font-sans text-[13px] tracking-[0.055em] uppercase text-ink/70 mb-1">{pm.label}</div>
                   {pm.context && (
                     <div className="font-sans text-xs text-ink/65 font-light">{pm.context}</div>
                   )}
@@ -182,6 +148,18 @@ export default function PropertyDetail() {
           <p className="font-serif text-lg md:text-xl text-ink/85 leading-[1.7]">
             {property.fullDescription || property.description}
           </p>
+          {property.sources?.length ? (
+            <div className="mt-8 border-t border-ink/15 pt-5">
+              <h3 className="font-serif text-xl">Project sources</h3>
+              <ul className="mt-2 text-sm text-ink/80">
+                {property.sources.map(source => <li key={source.url}>
+                  <a href={source.url} className="inline-block py-2 underline underline-offset-4 hover:text-brass">
+                    {source.label}
+                  </a>
+                </li>)}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -241,7 +219,7 @@ export default function PropertyDetail() {
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2 flex-wrap">
-                      <span className="font-sans text-[9px] tracking-[0.2em] uppercase text-brass border border-brass/30 bg-brass/5 px-2.5 py-1">
+                      <span className="font-sans text-[13px] tracking-[0.07em] uppercase text-brass border border-brass/30 bg-brass/5 px-2.5 py-1">
                         {item.category}
                       </span>
                       <span className="font-sans text-[10px] text-ink/65">
@@ -261,7 +239,7 @@ export default function PropertyDetail() {
             </div>
             <Link
               to="/press"
-              className="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-ink border-b border-ink/30 pb-1 mt-8 hover:border-brass hover:text-brass transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+              className="inline-flex items-center gap-2 font-sans text-[13px] tracking-[0.07em] uppercase text-ink border-b border-ink/30 pb-1 mt-8 hover:border-brass hover:text-brass transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
             >
               Full press &amp; public record <ArrowRight size={11} />
             </Link>
@@ -281,7 +259,7 @@ export default function PropertyDetail() {
           </p>
           <Link
             to="/sell-your-property"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brass/60 focus-visible:outline-none"
           >
             Submit a property <ArrowRight size={13} />
           </Link>
@@ -309,7 +287,7 @@ export default function PropertyDetail() {
                     {cs.title}
                   </h3>
                   <p className="font-sans text-xs text-ink/65 font-light">
-                    {cs.location} &middot; {cs.units} units &middot; {cs.strategy}
+                    {cs.location} &middot; {cs.units && <>{cs.units} units &middot; </>}{cs.strategy}
                   </p>
                 </Link>
               ))}

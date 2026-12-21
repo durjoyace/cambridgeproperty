@@ -1,11 +1,10 @@
 {
   "content": {
-    "subtitle": "Asset & property operations. The reeve's work.",
-    "thesis": "The operating arm. Everything the firm owns, we run — because the reeve's work is where returns are actually made.",
+    "subtitle": "We manage leasing, maintenance, capital improvements and investor reporting for the properties we operate.",
+    "thesis": "The same team stays with the property.",
     "narrative": [
-      "Thane & Reeve Management oversees asset strategy, property-level operations, leasing, capex, and investor reporting across the firm's portfolio. Our view is straightforward: most underperformance in real estate is operational, not strategic. A good thesis dies in bad operations.",
-      "Holding the operating function in-house is how we stay accountable to our own underwriting. The team that holds the asset at year seven is the team that bought it at year one. The reporting is written to the standard Tim held his prior LPs to. The deals are the ones we would have been proud to inherit.",
-      "Technology and process: AppFolio enterprise platform, institutional-grade monthly financials, real-time maintenance tracking, under-four-hour portfolio-wide response averages, and a resident experience that consistently outperforms third-party-managed comps in the same submarkets."
+      "A lease renewal, a leaking roof and a five-year repair budget all come to the same team. Timothy Johnson oversees leasing, maintenance and capital planning for homes and shops in Cambridge and Somerville.",
+      "Residents use AppFolio to pay rent and request repairs. Our team tracks those requests alongside operating costs, prepares monthly financials and reports to investors each quarter."
     ],
     "focusLabel": "Services",
     "focusItems": [
@@ -37,19 +36,19 @@
   "managementFaqs": [
     {
       "question": "What technology powers the platform?",
-      "answer": "The entire portfolio runs on AppFolio's enterprise platform — online rent collection, real-time maintenance tracking, resident portals, and institutional-grade financial reporting. Every door benefits from the same systems used by the largest operators in the country."
+      "answer": "Thane & Reeve uses AppFolio for rent payments, maintenance requests and financial reporting."
     },
     {
       "question": "How do you handle emergency maintenance?",
-      "answer": "24/7 response through AppFolio. Residents submit urgent requests at any time; a vetted vendor network ensures rapid response. Portfolio-wide average: under four hours, across categories."
+      "answer": "Residents can submit urgent maintenance requests through AppFolio at any time. Our team coordinates repairs with local vendors."
     },
     {
       "question": "What is your reporting cadence?",
-      "answer": "Monthly institutional-grade financial reports — income statements, balance sheets, rent rolls, variance analysis. Real-time owner access through AppFolio. Quarterly LP letters in our house voice; annual audited financials."
+      "answer": "We prepare monthly financial statements and rent rolls, and report to investors each quarter."
     },
     {
       "question": "Do you manage third-party assets?",
-      "answer": "Our management platform exists to run what Thane & Reeve owns. We will consider third-party engagements in rare cases where an asset sits in a submarket we already operate and the relationship is aligned with the firm's standards."
+      "answer": "Our priority is the portfolio we manage in Cambridge and Somerville. We consider outside engagements selectively in markets where we already work."
     }
   ]
 }

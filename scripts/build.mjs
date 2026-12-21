@@ -1,3 +1,5 @@
+import { checkSearch } from "./check-search.mjs"
+import { answerGuide } from './answer-guide.mjs'
 import { build } from 'vite'
 import { validate } from './content.mjs'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -19,4 +21,6 @@ for(const path of [...paths,'/404']){
   writeFileSync(file,template.replace('</head>',()=>head+'</head>')
     .replace('<div id="root"></div>',()=>'<div id="root">'+body+'</div>'))
 }
+writeFileSync('dist/llms.txt',answerGuide())
 execFileSync(process.execPath,['scripts/sitemap.mjs','--write'],{stdio:'inherit'})
+await checkSearch(paths)

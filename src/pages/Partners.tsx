@@ -5,7 +5,6 @@ import SEOHead from "@/components/seo/SEOHead";
 import { PAGE_META } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { PageHeader } from "@/components/brand/PageHeader";
 
 const vendorCategories = copy.vendorCategories;
 
@@ -32,9 +31,8 @@ export default function Partners() {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-20 bg-paper" ref={heroRef}>
+      <section className="pt-10 md:pt-16 pb-12 bg-paper" ref={heroRef}>
         <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <PageHeader label="Vendor Network" descriptor="Service partners" />
 
           <div className="max-w-4xl">
             <p className="font-serif italic text-base md:text-lg text-brass mb-6">
@@ -183,7 +181,7 @@ export default function Partners() {
           </p>
           <a
             href="mailto:partners@thaneandreeve.com"
-            className="inline-flex items-center gap-3 font-sans text-[11px] tracking-[0.24em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
+            className="inline-flex items-center gap-3 font-sans text-[13px] tracking-[0.07em] uppercase px-10 py-4 bg-paper text-ink hover:bg-brass hover:text-paper transition-colors duration-300"
           >
             Apply to partner <ArrowRight size={13} />
           </a>

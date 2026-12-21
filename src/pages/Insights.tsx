@@ -6,7 +6,6 @@ import { PAGE_META } from "@/lib/seo/metadata";
 import { breadcrumbSchema, itemListSchema, articleSchema } from "@/lib/seo/schemas";
 import { blogPosts } from "@/lib/data/blog-posts";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { PageHeader } from "@/components/brand/PageHeader";
 
 export default function Insights() {
   const sectionRef = useScrollReveal<HTMLElement>();
@@ -29,6 +28,8 @@ export default function Insights() {
               description: p.excerpt,
               url: `/insights/${p.slug}`,
               datePublished: p.date,
+              dateModified: p.modified,
+              image: p.image,
               author: p.author,
             }),
           ),
@@ -41,24 +42,18 @@ export default function Insights() {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="pt-24 md:pt-32 pb-20 bg-paper" ref={sectionRef}>
+      <section className="pt-10 md:pt-16 pb-12 bg-paper" ref={sectionRef}>
         <div className="container mx-auto px-6 md:px-12" data-reveal>
-          <PageHeader
-            label="Insights"
-            descriptor="Field notes &amp; LP correspondence"
-          />
 
           <div className="max-w-4xl">
             <p className="font-serif italic text-base md:text-lg text-brass mb-6">
               Letters &amp; field notes
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-[1.12] text-ink tracking-tight mb-6">
-              Short, direct, and willing to say the uncomfortable thing.
+              Greater Boston real estate insights.
             </h1>
             <p className="font-serif text-lg md:text-xl leading-[1.7] text-ink/85 max-w-2xl">
-              Our quarterly correspondence sets the voice for every letter that
-              follows. Most LP letters read like press releases — ours read like a
-              partner writing to another partner.
+              Local guides for owners and buyers, with notes from Patrick Barrett and Timothy Johnson on acquisitions, property management and Cambridge rents.
             </p>
           </div>
         </div>
