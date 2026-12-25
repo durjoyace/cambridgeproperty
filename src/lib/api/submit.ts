@@ -1,6 +1,6 @@
 import type { PropertySubmission } from "@/lib/validation/property-submission";
 
-export async function submitProperty(data: PropertySubmission) {
+export async function submitProperty(data: PropertySubmission & { website?: string }) {
   const res = await fetch("/api/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

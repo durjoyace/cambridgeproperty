@@ -9,9 +9,8 @@ from operations. Thane &amp; Reeve acquires, develops, and manages institutional
 property through three divisions — **Capital**, **Development**, and **Management** —
 operated under one balance sheet and one accountable team.
 
-This repository is the marketing site for the firm. See
-`.planning/` for phase-by-phase work tracking and the founding document
-for brand, positioning, and voice.
+This repository is the marketing site for the firm. See `CMS.md` for editing
+content.
 
 ## Stack
 
@@ -31,6 +30,22 @@ npm run typecheck # app + serverless API TypeScript
 ```
 
 Pull requests run linting, production dependency audit, typechecking, tests, and the SSG build in GitHub Actions.
+
+## Environment
+
+Copy `.env.example` to `.env.local` for local use. In production these are set in the Vercel project.
+
+| Variable | Used by | Required |
+| --- | --- | --- |
+| `NEON_DATABASE_URL` | property and newsletter forms | yes |
+| `RESEND_API_KEY` | all three forms | yes |
+| `NOTIFICATION_EMAIL` | where form alerts go; must be an inbox that receives mail | recommended |
+| `VITE_GA_MEASUREMENT_ID` | analytics | no |
+
+## Deploy
+
+Vercel deploys `main` to production. Other branches and pull requests get previews.
+Before the first deploy, apply `db/schema.sql` to the Neon database and verify the sending domain in Resend.
 
 ## Brand primitives
 

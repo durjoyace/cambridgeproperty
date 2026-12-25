@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 import { trackEvent } from "@/components/Analytics";
+import Honeypot from "./Honeypot";
 
 interface FormData {
   name: string;
@@ -13,6 +14,7 @@ const empty: FormData = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactForm() {
   const [form, setForm] = useState<FormData>(empty);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -40,7 +42,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website }),
       });
       if (!res.ok) throw new Error("Failed");
       setStatus("success");
@@ -105,6 +107,7 @@ export default function ContactForm() {
           Write a note.
         </h2>
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+          <Honeypot value={website} onChange={setWebsite} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-10">
             <div>
               <label htmlFor="contact-name" className={labelCls}>Name</label>

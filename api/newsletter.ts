@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { neon } from "@neondatabase/serverless";
 import { Resend } from "resend";
 import { z } from "zod";
-import { escapeHtml, guardPublicPost, requireEnv } from "./_lib/security.js";
+import { escapeHtml, guardPublicPost, isHoneypotHit, requireEnv } from "./_lib/security.js";
 
 const newsletterSchema = z.object({
   email: z.string().trim().toLowerCase().email("Valid email is required").max(254),
@@ -10,6 +10,7 @@ const newsletterSchema = z.object({
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!guardPublicPost(req, res, { route: "newsletter", limit: 10 })) return;
+  if (isHoneypotHit(req.body)) return res.status(200).json({ success: true });
 
   const parsed = newsletterSchema.safeParse(req.body);
   if (!parsed.success) {
