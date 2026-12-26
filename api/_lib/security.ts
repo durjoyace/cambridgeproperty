@@ -84,6 +84,12 @@ export function guardPublicPost(
   return true;
 }
 
+// Hidden form field that people never see. Bots that fill every input get a normal success reply.
+export function isHoneypotHit(body: unknown) {
+  const value = (body as { website?: unknown } | null | undefined)?.website;
+  return typeof value === "string" && value.trim().length > 0;
+}
+
 export function escapeHtml(value: unknown) {
   return String(value ?? "").replace(
     /[&<>"']/g,

@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { submitProperty } from "@/lib/api/submit";
 import { trackEvent } from "@/components/Analytics";
 import PrivacyNotice from "./PrivacyNotice";
+import Honeypot from "./Honeypot";
 
 const STEPS = [
   { label: "Property Info", description: "Asset type and size" },
@@ -64,6 +65,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
     formPanel.current?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [step]);
   const [form, setForm] = useState<FormData>(empty);
+  const [website, setWebsite] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const [errors, setErrors] = useState<Partial<FormData>>({});
@@ -116,6 +118,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
     if (validateStep(2)) {
       mutation.mutate({
         ...form,
+        website,
         unitCount: parseInt(form.unitCount, 10) || 0,
       });
     }
@@ -195,6 +198,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
                 setSubmitError(false);
                 mutation.mutate({
                   ...form,
+                  website,
                   unitCount: parseInt(form.unitCount, 10) || 0,
                 });
               }}
@@ -205,6 +209,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
+            <Honeypot value={website} onChange={setWebsite} />
             {step === 0 && (
               <div className="flex flex-col gap-6">
                 <h3 tabIndex={-1} className="font-serif text-2xl text-ink mb-2 tracking-tight">Property information</h3>

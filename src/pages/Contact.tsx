@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/seo/schemas";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 
-const contactInfo = copy.contactInfo.map(item => ({ ...item, icon: { Mail, MapPin, Clock }[item.icon], href: item.icon === "Mail" ? "mailto:" + item.value : undefined }));
+const contactInfo = copy.contactInfo.map(item => ({ ...item, icon: { Mail, MapPin, Clock }[item.icon] ?? Mail, href: item.icon === "Mail" ? "mailto:" + item.value : undefined }));
 
 export default function Contact() {
   const sectionRef = useScrollReveal<HTMLElement>();

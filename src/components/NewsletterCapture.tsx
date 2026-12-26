@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import Honeypot from "./forms/Honeypot";
 
 /**
  * Newsletter capture — designed to live on ink surfaces (footer + insights CTA).
@@ -8,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 export default function NewsletterCapture() {
   const emailId = useId();
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -19,7 +21,7 @@ export default function NewsletterCapture() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website }),
       });
 
       if (!res.ok) throw new Error("Failed");
@@ -43,6 +45,7 @@ export default function NewsletterCapture() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <Honeypot value={website} onChange={setWebsite} />
       <label
         htmlFor={emailId}
         className="font-sans text-[13px] tracking-[0.07em] uppercase text-paper/75"

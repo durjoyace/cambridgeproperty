@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { Resend } from "resend";
 import { z } from "zod";
-import { escapeHtml, guardPublicPost, requireEnv } from "./_lib/security.js";
+import { escapeHtml, guardPublicPost, isHoneypotHit, requireEnv } from "./_lib/security.js";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),
@@ -12,6 +12,7 @@ const contactSchema = z.object({
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!guardPublicPost(req, res, { route: "contact" })) return;
+  if (isHoneypotHit(req.body)) return res.status(200).json({ success: true });
 
   const parsed = contactSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -28,7 +29,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const { error: notifyError } = await resend.emails.send({
       from: "Thane & Reeve <notifications@thaneandreeve.com>",
       to: process.env.NOTIFICATION_EMAIL || "contact@thaneandreeve.com",
-      subject: `Contact Form: ${escapeHtml(data.subject)}`,
+      subject: `Contact Form: ${data.subject}`,
       replyTo: data.email,
       html: `
         <h2>New Contact Form Submission</h2>

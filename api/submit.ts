@@ -2,16 +2,19 @@ import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { neon } from "@neondatabase/serverless";
 import { Resend } from "resend";
 import { z } from "zod";
-import { escapeHtml, guardPublicPost, requireEnv } from "./_lib/security.js";
+import { escapeHtml, guardPublicPost, isHoneypotHit, requireEnv } from "./_lib/security.js";
+
+// These fields are echoed in the confirmation email, which goes to whatever address the caller typed.
+const noLink = (value: string) => !/:\/\/|www\./i.test(value);
 
 const submissionSchema = z.object({
-  assetType: z.string().trim().min(1, "Asset type is required").max(80).regex(/^[^\r\n]+$/),
+  assetType: z.string().trim().min(1, "Asset type is required").max(80).regex(/^[^\r\n]+$/).refine(noLink, "Links are not allowed"),
   unitCount: z.number().int().positive("Unit count must be positive").max(100_000),
   askingPrice: z.string().trim().max(80).optional().default(""),
-  market: z.string().trim().min(1, "Market is required").max(120).regex(/^[^\r\n]+$/),
-  state: z.string().trim().min(1, "State is required").max(50).regex(/^[^\r\n]+$/),
-  dealStructure: z.string().trim().min(1, "Deal structure is required").max(80),
-  ownerName: z.string().trim().min(1, "Owner name is required").max(120),
+  market: z.string().trim().min(1, "Market is required").max(120).regex(/^[^\r\n]+$/).refine(noLink, "Links are not allowed"),
+  state: z.string().trim().min(1, "State is required").max(50).regex(/^[^\r\n]+$/).refine(noLink, "Links are not allowed"),
+  dealStructure: z.string().trim().min(1, "Deal structure is required").max(80).refine(noLink, "Links are not allowed"),
+  ownerName: z.string().trim().min(1, "Owner name is required").max(120).refine(noLink, "Links are not allowed"),
   email: z.string().trim().email("Valid email is required").max(254),
   phone: z.string().trim().max(40).optional().default(""),
   additionalNotes: z.string().trim().max(10_000).optional().default(""),
@@ -19,6 +22,7 @@ const submissionSchema = z.object({
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!guardPublicPost(req, res, { route: "property-submission" })) return;
+  if (isHoneypotHit(req.body)) return res.status(200).json({ success: true });
 
   const parsed = submissionSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -55,12 +59,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         <table style="border-collapse:collapse;width:100%;max-width:600px;">
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Asset Type</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.assetType)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Unit Count</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.unitCount)}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Asking Price</td><td style="padding:8px;border:1px solid #ddd;">${data.askingPrice || "Not disclosed"}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Asking Price</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.askingPrice || "Not disclosed")}</td></tr>
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Market</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.market)}, ${escapeHtml(data.state)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Deal Structure</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.dealStructure)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Owner</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.ownerName)}</td></tr>
           <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.email)}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;">${data.phone || "Not provided"}</td></tr>
+          <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Phone</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.phone || "Not provided")}</td></tr>
           ${data.additionalNotes ? `<tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Notes</td><td style="padding:8px;border:1px solid #ddd;">${escapeHtml(data.additionalNotes)}</td></tr>` : ""}
         </table>
       `,
