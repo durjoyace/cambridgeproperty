@@ -70,6 +70,11 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
   const [submitError, setSubmitError] = useState(false);
   const [errors, setErrors] = useState<Partial<FormData>>({});
 
+  const outcome = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (submitted || submitError) outcome.current?.focus();
+  }, [submitted, submitError]);
+
   const mutation = useMutation({
     mutationFn: submitProperty,
     onSuccess: () => {
@@ -175,7 +180,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
         {submitted ? (
           <div className="py-14 text-center">
             <CheckCircle size={28} className="text-brass mx-auto mb-6" />
-            <p className="font-serif text-2xl text-ink mb-4 tracking-tight">Submission received.</p>
+            <p ref={outcome} tabIndex={-1} className="font-serif text-2xl text-ink mb-4 tracking-tight">Submission received.</p>
             <p className="font-sans text-sm text-ink/65 font-light max-w-xs mx-auto leading-[1.75]">
               The partners will review your property and be in touch within 48
               business hours — yes or no.
@@ -184,7 +189,7 @@ export default function PropertySubmissionForm({ variant = "inline" }: Props) {
         ) : submitError ? (
           <div className="py-14 text-center">
             <AlertCircle size={24} className="text-destructive mx-auto mb-6" />
-            <p className="font-serif text-2xl text-ink mb-4 tracking-tight">Something went wrong.</p>
+            <p ref={outcome} tabIndex={-1} className="font-serif text-2xl text-ink mb-4 tracking-tight">Something went wrong.</p>
             <p className="font-sans text-sm text-ink/65 font-light max-w-xs mx-auto leading-[1.75] mb-8">
               Your submission couldn't be processed. Try again, or write to{" "}
               <a href="mailto:acquisitions@thaneandreeve.com" className="text-brass">
