@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "./_lib/http.js";
 import { neon } from "@neondatabase/serverless";
-import { Resend } from "resend";
+import { notifyAfterSave } from "./_lib/notify.js";
 import { z } from "zod";
 import { escapeHtml, guardPublicPost, isHoneypotHit, requireEnv } from "./_lib/security.js";
 
@@ -23,30 +23,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const sql = neon(requireEnv("NEON_DATABASE_URL"));
 
     // Upsert — don't fail on duplicates
-    await sql`
+    const inserted = await sql`
       INSERT INTO newsletter_subscribers (email)
       VALUES (${email})
       ON CONFLICT (email) DO NOTHING
+      RETURNING 1 AS inserted
     `;
+    if (!inserted.length) return res.status(200).json({ success: true });
 
     // Notify principals
-    const resend = new Resend(requireEnv("RESEND_API_KEY"));
-    const { error: notifyError } = await resend.emails.send({
+    await notifyAfterSave("newsletter alert", {
       from: "Thane & Reeve <notifications@thaneandreeve.com>",
       to: process.env.NOTIFICATION_EMAIL || "acquisitions@thaneandreeve.com",
       subject: `New Newsletter Subscriber: ${email}`,
       html: `<p>New newsletter subscriber: <strong>${escapeHtml(email)}</strong></p><p>Subscribed at ${new Date().toISOString()}</p>`,
     });
-    // Subscriber is already persisted; log delivery failures (e.g. unverified
-    // sender domain) without failing the request — Resend resolves with
-    // { error } rather than throwing.
-    if (notifyError) {
-      console.error("Newsletter: subscriber notification email failed", notifyError);
-    }
 
     return res.status(200).json({ success: true });
-  } catch (error) {
-    console.error("Newsletter signup error:", error);
+  } catch {
+    console.error("Newsletter signup error");
     return res.status(500).json({ error: "Internal server error" });
   }
 }

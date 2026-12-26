@@ -37,7 +37,7 @@ const message = { name: "Example", email: "a@example.com", subject: "Q & A", mes
 
 beforeEach(() => {
   send.mockReset().mockResolvedValue({ error: null });
-  sql.mockReset().mockResolvedValue([]);
+  sql.mockReset().mockResolvedValue([{ inserted: 1 }]);
   process.env.RESEND_API_KEY = "test";
   process.env.NEON_DATABASE_URL = "test";
 });
@@ -86,5 +86,49 @@ describe("newsletter", () => {
     expect(await post(newsletter, { email: "a@example.com" })).toBe(200);
     expect(sql).toHaveBeenCalledOnce();
     expect(send).toHaveBeenCalledOnce();
+  });
+});
+
+
+describe("delivery after storage", () => {
+  it("tries the confirmation even if the partner alert throws", async () => {
+    send.mockRejectedValueOnce(new Error("transport down"));
+    expect(await post(submit, property)).toBe(200);
+    expect(sql).toHaveBeenCalledOnce();
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(send.mock.calls[1][0].to).toBe(property.email);
+  });
+
+  it("keeps a stored property successful when confirmation throws", async () => {
+    send.mockResolvedValueOnce({ error: null }).mockRejectedValueOnce(new Error("offline"));
+    expect(await post(submit, property)).toBe(200);
+    expect(sql).toHaveBeenCalledOnce();
+  });
+
+  it("keeps a saved subscription successful when notification throws", async () => {
+    send.mockRejectedValueOnce(new Error("offline"));
+    expect(await post(newsletter, { email: "a@example.com" })).toBe(200);
+  });
+
+  it("does not send another new subscriber alert for an existing address", async () => {
+    sql.mockResolvedValueOnce([]);
+    expect(await post(newsletter, { email: "a@example.com" })).toBe(200);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("keeps the saved lead when the notification key is unavailable", async () => {
+    delete process.env.RESEND_API_KEY;
+    expect(await post(submit, property)).toBe(200);
+    expect(sql).toHaveBeenCalledOnce();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["property", submit, property],
+    ["newsletter", newsletter, { email: "a@example.com" }],
+  ])("reports a failed %s insert without sending email", async (_name, handler, body) => {
+    sql.mockRejectedValueOnce(new Error("not stored"));
+    expect(await post(handler, body)).toBe(500);
+    expect(send).not.toHaveBeenCalled();
   });
 });
